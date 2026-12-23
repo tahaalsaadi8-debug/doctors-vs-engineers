@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الدكاترة ضد المهندسين 🩺⚙️ Doctors vs Engineers</title>
+<meta name="description" content="لعبة أسئلة مضحكة: الدكاترة ضد المهندسين. ألغاز ومعلومات عامة وذكاء ورياضيات، 7 أسئلة ضد لاعب من الفريق الثاني. من يفوز بشد الحبل؟">
+<meta property="og:title" content="الدكاترة ضد المهندسين 🩺⚙️">
+<meta property="og:description" content="اختر فريقك والعب مباشرة: ألغاز، معلومات، ذكاء، رياضيات. من أذكى؟">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;overflow-x:hidden;overflow-x:clip;overscroll-behavior-x:none}
+body{font-family:Rubik,system-ui,sans-serif;background:#f4f1ea;color:#22303c;min-height:100svh;touch-action:pan-y pinch-zoom}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:560px;margin:0 auto;padding:14px 14px 40px;width:100%}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.online{font-size:14px;font-weight:700;background:#fff;border:2px solid #22303c;border-radius:999px;padding:5px 12px;box-shadow:3px 3px 0 #22303c}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#22b573;margin-inline-end:5px;animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.iconbtn{background:#fff;border:2px solid #22303c;border-radius:999px;width:42px;height:42px;font-size:19px;box-shadow:3px 3px 0 #22303c}
+.iconbtn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #22303c}
+
+/* ---------- ساحة المناظرة ---------- */
+.arena{position:relative;border:3px solid #22303c;border-radius:24px;overflow:hidden;box-shadow:6px 6px 0 #22303c;background:#fff}
+.sides{display:grid;grid-template-columns:1fr 1fr;min-height:210px}
+.side{padding:18px 12px 14px;text-align:center;position:relative}
+.side.doc{background:linear-gradient(160deg,#e8f6fd,#cdeffb)}
+.side.eng{background:linear-gradient(200deg,#fff1e2,#ffe0bd)}
+.side .big{font-size:56px;line-height:1.1;display:block}
+.side.doc .big{animation:heartbeat 1.4s infinite}
+@keyframes heartbeat{0%,100%{transform:scale(1)}18%{transform:scale(1.14)}36%{transform:scale(1)}54%{transform:scale(1.1)}}
+.side.eng .big{animation:spinSlow 9s linear infinite}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+.side h2{margin:4px 0 2px;font-size:26px;font-weight:900}
+.side.doc h2{color:#0b6b9e}.side.eng h2{color:#c75f0a}
+.side .sub{font-size:13px;font-weight:700;opacity:.75}
+.side .pts{font-size:30px;font-weight:900;font-variant-numeric:tabular-nums;margin-top:6px}
+.side .wins{font-size:13px;font-weight:700;opacity:.8}
+.vs{position:absolute;top:44%;left:50%;transform:translate(-50%,-50%) rotate(-6deg);background:#22303c;color:#ffd23f;font-weight:900;font-size:22px;border-radius:14px;padding:6px 14px;border:3px solid #fff;box-shadow:0 4px 0 rgba(0,0,0,.25);z-index:2}
+.title{text-align:center;margin:14px 0 2px;font-size:30px;font-weight:900;line-height:1.25}
+.title .en{display:block;font-size:15px;letter-spacing:2px;opacity:.65;font-weight:700;margin-top:2px}
+.tagline{text-align:center;font-size:16px;font-weight:500;margin:6px 0 14px;opacity:.85}
+
+/* شد الحبل */
+.ropeBox{background:#fff;border:3px solid #22303c;border-radius:18px;padding:12px 14px;box-shadow:5px 5px 0 #22303c;margin-bottom:14px}
+.ropeLabels{display:flex;justify-content:space-between;font-weight:900;font-size:15px;margin-bottom:8px}
+.ropeLabels .d{color:#0b6b9e}.ropeLabels .e{color:#c75f0a}
+.rope{position:relative;height:22px;border-radius:999px;background:repeating-linear-gradient(45deg,#d8c9a3 0 10px,#c9b586 10px 20px);border:2px solid #22303c;overflow:visible}
+.ropeFill{position:absolute;top:0;bottom:0;right:0;background:linear-gradient(90deg,#35b6e8,#0e7fb8);border-radius:999px;transition:width .8s cubic-bezier(.2,.8,.3,1)}
+.knot{position:absolute;top:50%;transform:translate(50%,-50%);font-size:26px;transition:right .8s cubic-bezier(.2,.8,.3,1);filter:drop-shadow(0 2px 0 rgba(0,0,0,.2))}
+.ropeMsg{text-align:center;font-weight:700;font-size:14px;margin-top:8px;min-height:20px}
+
+/* اختيار الفريق */
+.pickLabel{text-align:center;font-weight:900;font-size:19px;margin:4px 0 10px}
+.teams{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.teamBtn{border:3px solid #22303c;border-radius:20px;padding:16px 8px;font-size:19px;font-weight:900;box-shadow:5px 5px 0 #22303c;transition:transform .12s,box-shadow .12s;background:#fff;color:#22303c}
+.teamBtn .e{font-size:40px;display:block;margin-bottom:4px}
+.teamBtn small{display:block;font-size:13px;font-weight:700;opacity:.7;margin-top:3px}
+.teamBtn.doc{background:#e8f6fd}.teamBtn.eng{background:#fff1e2}
+.teamBtn.sel{transform:translate(3px,3px);box-shadow:2px 2px 0 #22303c;outline:4px solid #ffd23f}
+.nameInput{width:100%;border:3px solid #22303c;border-radius:16px;padding:13px 16px;font-size:17px;font-family:inherit;font-weight:700;background:#fff;box-shadow:4px 4px 0 #22303c;margin-bottom:14px;text-align:center}
+.nameInput:focus{outline:3px solid #ffd23f}
+.cats{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:16px}
+.cat{border:2.5px solid #22303c;background:#fff;border-radius:999px;padding:8px 16px;font-weight:900;font-size:15px;box-shadow:3px 3px 0 #22303c}
+.cat.on{background:#22303c;color:#ffd23f}
+.cat:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #22303c}
+.playBtn{width:100%;border:3px solid #22303c;border-radius:20px;padding:17px;font-size:23px;font-weight:900;background:#ffd23f;color:#22303c;box-shadow:6px 6px 0 #22303c}
+.playBtn:active{transform:translate(3px,3px);box-shadow:3px 3px 0 #22303c}
+.playBtn:disabled{opacity:.55}
+.rowBtns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.ghostBtn{border:3px solid #22303c;border-radius:16px;padding:13px;font-size:16px;font-weight:900;background:#fff;box-shadow:4px 4px 0 #22303c;color:#22303c}
+.ghostBtn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #22303c}
+.msg{text-align:center;font-weight:700;min-height:24px;margin-top:12px;color:#c0392b}
+
+/* الصدارة */
+.board{background:#fff;border:3px solid #22303c;border-radius:20px;box-shadow:5px 5px 0 #22303c;padding:14px;margin-top:18px}
+.board h3{margin:0 0 10px;text-align:center;font-size:19px;font-weight:900}
+.lbRow{display:flex;align-items:center;gap:10px;padding:8px 6px;border-bottom:2px dashed #e3ddd0;font-weight:700}
+.lbRow:last-child{border-bottom:none}
+.lbRow .rank{font-size:18px;width:34px;text-align:center}
+.lbRow .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lbRow .tm{font-size:13px;padding:2px 9px;border-radius:999px;border:2px solid #22303c;font-weight:900}
+.lbRow .tm.doc{background:#e8f6fd;color:#0b6b9e}.lbRow .tm.eng{background:#fff1e2;color:#c75f0a}
+.lbRow .sc{font-weight:900;font-variant-numeric:tabular-nums}
+.empty{text-align:center;opacity:.7;font-weight:700;padding:10px}
+
+/* الانتظار */
+.waitBox{text-align:center;padding:34px 10px}
+.waitBox .big{font-size:70px;display:block;animation:bounce 1s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.waitBox h2{font-size:24px;font-weight:900;margin:10px 0 6px}
+.taunt{background:#fff;border:3px solid #22303c;border-radius:16px;box-shadow:4px 4px 0 #22303c;padding:12px 16px;font-weight:900;font-size:17px;margin:16px auto;max-width:420px;min-height:56px;display:flex;align-items:center;justify-content:center}
+
+/* المباراة */
+.scoreBar{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:stretch;margin-bottom:12px}
+.pcard{border:3px solid #22303c;border-radius:16px;padding:10px;text-align:center;box-shadow:4px 4px 0 #22303c;background:#fff;min-width:0}
+.pcard.doc{background:#e8f6fd}.pcard.eng{background:#fff1e2}
+.pcard .nm{font-weight:900;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pcard .sc{font-size:30px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.15}
+.pcard .prog{font-size:11px;letter-spacing:1px;white-space:nowrap}
+.timerWrap{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:64px}
+.timerNum{font-size:34px;font-weight:900;font-variant-numeric:tabular-nums}
+.timerNum.low{color:#c0392b;animation:pulse .5s infinite}
+.qMeta{display:flex;justify-content:space-between;font-weight:900;font-size:14px;margin-bottom:8px}
+.qCat{background:#22303c;color:#ffd23f;border-radius:999px;padding:3px 13px}
+.qText{background:#fff;border:3px solid #22303c;border-radius:20px;box-shadow:5px 5px 0 #22303c;padding:20px 16px;font-size:22px;font-weight:900;text-align:center;line-height:1.5;margin-bottom:14px;min-height:104px;display:flex;align-items:center;justify-content:center}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.opt{border:3px solid #22303c;border-radius:16px;background:#fff;padding:16px 10px;font-size:18px;font-weight:900;box-shadow:4px 4px 0 #22303c;color:#22303c;min-height:64px}
+.opt .letter{display:inline-block;background:#f4f1ea;border:2px solid #22303c;border-radius:8px;width:26px;height:26px;line-height:22px;margin-inline-end:7px;font-size:14px}
+.opt:active:not(:disabled){transform:translate(2px,2px);box-shadow:2px 2px 0 #22303c}
+.opt.picked{background:#ffd23f}
+.opt.right{background:#2ecc71;color:#fff}
+.opt.wrong{background:#e74c3c;color:#fff}
+.opt:disabled{opacity:.92}
+.explain{background:#fff8db;border:3px dashed #c9a227;border-radius:16px;padding:12px 16px;font-weight:700;text-align:center;margin-top:14px;min-height:52px}
+.reacts{display:flex;gap:7px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.reactBtn{border:2.5px solid #22303c;background:#fff;border-radius:999px;width:46px;height:46px;font-size:21px;box-shadow:3px 3px 0 #22303c}
+.reactBtn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #22303c}
+.floatReact{position:fixed;bottom:90px;font-size:38px;pointer-events:none;animation:floatUp 1.8s ease-out forwards;z-index:50}
+@keyframes floatUp{to{transform:translateY(-190px) rotate(14deg);opacity:0}}
+
+/* النتيجة */
+.resultBox{text-align:center;padding:10px 0}
+.resultBox .trophy{font-size:76px;display:block;animation:bounce 1s infinite}
+.resultBox h2{font-size:29px;font-weight:900;margin:8px 0 4px}
+.finalScore{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin:16px 0}
+.finalScore .pcard .sc{font-size:40px}
+.reviewItem{background:#fff;border:2.5px solid #22303c;border-radius:14px;padding:11px 14px;margin-bottom:9px;text-align:right}
+.reviewItem .q{font-weight:900;margin-bottom:4px}
+.reviewItem .a{font-weight:700;font-size:15px}
+.reviewItem .ex{font-size:14px;opacity:.8;margin-top:3px}
+.hidden{display:none!important}
+.countNum{font-size:90px;font-weight:900;text-align:center;padding:50px 0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="online"><span class="dot"></span><span id="onlineNum">–</span> متصل الحين</div>
+    <button class="iconbtn" id="soundBtn" aria-label="الصوت">🔊</button>
+  </div>
+
+  <!-- الرئيسية -->
+  <section id="home">
+    <div class="arena">
+      <div class="sides">
+        <div class="side doc">
+          <span class="big">🩺</span>
+          <h2>الدكاترة</h2>
+          <div class="sub">سماعة وقلب نابض ❤️</div>
+          <div class="pts" id="docPts">0</div>
+          <div class="wins" id="docWins">0 فوز</div>
+        </div>
+        <div class="side eng">
+          <span class="big">⚙️</span>
+          <h2>المهندسين</h2>
+          <div class="sub">خوذة وترس يدور 🔩</div>
+          <div class="pts" id="engPts">0</div>
+          <div class="wins" id="engWins">0 فوز</div>
+        </div>
+      </div>
+      <div class="vs">VS</div>
+    </div>
+
+    <h1 class="title">الدكاترة ضد المهندسين<span class="en">DOCTORS vs ENGINEERS</span></h1>
+    <p class="tagline">ألغاز 🧩 معلومات عامة 🌍 ذكاء 🧠 رياضيات 🔢<br>7 أسئلة ضد لاعب من الفريق الثاني… من أذكى؟</p>
+
+    <div class="ropeBox">
+      <div class="ropeLabels"><span class="d">🩺 الدكاترة</span><span>شد الحبل 🪢</span><span class="e">المهندسين ⚙️</span></div>
+      <div class="rope"><div class="ropeFill" id="ropeFill" style="width:50%"></div><div class="knot" id="ropeKnot" style="right:50%">🏳️</div></div>
+      <div class="ropeMsg" id="ropeMsg">الحبل بالنص… أول مباراة تحسم!</div>
+    </div>
+
+    <div id="challengeBanner" class="taunt hidden"></div>
+
+    <div class="pickLabel">اختر فريقك 👇</div>
+    <div class="teams">
+      <button class="teamBtn doc" id="pickDoc"><span class="e">🩺</span>أنا دكتور<small>نشخّص السؤال ونعالجه</small></button>
+      <button class="teamBtn eng" id="pickEng"><span class="e">⚙️</span>أنا مهندس<small>نحسبها صح ونبني الفوز</small></button>
+    </div>
+
+    <input class="nameInput" id="nameInput" maxlength="20" placeholder="اسمك (اختياري) ✏️" autocomplete="off">
+
+    <div class="pickLabel" style="font-size:16px">أنواع الأسئلة (اختر نوعين على الأقل)</div>
+    <div class="cats" id="cats"></div>
+
+    <button class="playBtn" id="playBtn">العب مباشرة ⚔️</button>
+    <div class="rowBtns">
+      <button class="ghostBtn" id="challengeBtn">تحدَّ صديقك 🔗</button>
+      <button class="ghostBtn" id="shareBtn">شارك اللعبة 📣</button>
+    </div>
+    <div class="msg" id="homeMsg"></div>
+
+    <div class="board">
+      <h3>🏆 صدارة اللاعبين</h3>
+      <div id="leaderboard"><div class="empty">لسا ما فيه أبطال… كن أول واحد!</div></div>
+    </div>
+  </section>
+
+  <!-- الانتظار -->
+  <section id="waiting" class="hidden">
+    <div class="waitBox">
+      <span class="big" id="waitEmoji">🩺</span>
+      <h2 id="waitTitle">ندور لك خصم من الفريق الثاني…</h2>
+      <div id="waitSub" style="font-weight:700;opacity:.8">انتظرت 0 ثانية</div>
+      <div class="taunt" id="waitTaunt"></div>
+      <button class="playBtn hidden" id="computerBtn">العب ضد الكمبيوتر 🤖</button>
+      <div class="rowBtns">
+        <button class="ghostBtn" id="copyChallengeBtn">انسخ رابط التحدي 🔗</button>
+        <button class="ghostBtn" id="cancelWaitBtn">إلغاء ✖️</button>
+      </div>
+      <div class="msg" id="waitMsg"></div>
+    </div>
+  </section>
+
+  <!-- العد التنازلي -->
+  <section id="countdown" class="hidden"><div class="countNum" id="countNum">3</div>
+    <div class="taunt" id="countTaunt"></div>
+  </section>
+
+  <!-- المباراة -->
+  <section id="match" class="hidden">
+    <div class="scoreBar">
+      <div class="pcard" id="meCard"><div class="nm" id="meName">أنت</div><div class="sc" id="meScore">0</div><div class="prog" id="meProg"></div></div>
+      <div class="timerWrap"><div class="timerNum" id="timerNum">12</div><div style="font-weight:900;font-size:12px">ثانية</div></div>
+      <div class="pcard" id="oppCard"><div class="nm" id="oppName">الخصم</div><div class="sc" id="oppScore">0</div><div class="prog" id="oppProg"></div></div>
+    </div>
+    <div class="taunt" id="matchTaunt" style="height:74px;margin:0 0 12px;font-size:16px;overflow:hidden"></div>
+    <div class="qMeta"><span class="qCat" id="qCat">سؤال</span><span id="qNum">سؤال 1 من 7</span></div>
+    <div class="qText" id="qText">…</div>
+    <div class="opts" id="opts"></div>
+    <div class="explain" id="explain" style="visibility:hidden"></div>
+    <div class="reacts" id="reacts"></div>
+  </section>
+
+  <!-- النتيجة -->
+  <section id="result" class="hidden">
+    <div class="resultBox">
+      <span class="trophy" id="resultEmoji">🏆</span>
+      <h2 id="resultTitle">فزت!</h2>
+      <div id="resultReason" style="font-weight:700;opacity:.85"></div>
+      <div class="finalScore">
+        <div class="pcard" id="finMeCard"><div class="nm" id="finMeName"></div><div class="sc" id="finMeScore">0</div></div>
+        <div style="font-weight:900;font-size:22px">ضد</div>
+        <div class="pcard" id="finOppCard"><div class="nm" id="finOppName"></div><div class="sc" id="finOppScore">0</div></div>
+      </div>
+      <div class="taunt" id="resultTaunt"></div>
+      <div id="myStats" style="font-weight:900;margin-bottom:14px"></div>
+      <button class="playBtn" id="againBtn">العب مرة ثانية 🔁</button>
+      <div class="rowBtns">
+        <button class="ghostBtn" id="shareResultBtn">شارك نتيجتك 📣</button>
+        <button class="ghostBtn" id="homeBtn">الرئيسية 🏠</button>
+      </div>
+    </div>
+    <div class="board">
+      <h3>📝 مراجعة الإجابات</h3>
+      <div id="review"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const store = {
+  get(k,d){ try{ const v=localStorage.getItem("dve_"+k); return v===null?d:JSON.parse(v); }catch(e){ return d; } },
+  set(k,v){ try{ localStorage.setItem("dve_"+k, JSON.stringify(v)); }catch(e){} }
+};
+let playerId = store.get("pid", null);
+if(!playerId){ playerId = "p-" + Math.random().toString(36).slice(2) + Date.now().toString(36); store.set("pid", playerId); }
+let team = store.get("team", null);
+let cats = store.get("cats", null);
+let matchId = null, pollTimer = null, lastState = null, lastQIndex = -2, lastReactSeq = 0;
+let challengeCode = new URLSearchParams(location.search).get("challenge");
+let myChallengeCode = null, waitMode = null, tauntTimer = null;
+
+const TEAM = {
+  doctors:{ name:"الدكاترة", emoji:"🩺", cls:"doc", pick:"أنا دكتور" },
+  engineers:{ name:"المهندسين", emoji:"⚙️", cls:"eng", pick:"أنا مهندس" }
+};
+const TAUNTS = {
+  doctors:["الدكاترة يقولون: ذا السؤال يحتاج عملية 🩺","واضح إن الحاسبة خلص شحنها عند المهندسين 😏","لا تجهدوا خلايا المخ، ترى السؤال يبي له ذكاء مو خرسانة 🧠","من كثر ما صممتوا مباني صرتوا صلبين مثلها 🏗️","شكلكم علقتم عند «جاري التحميل» مثل برامجكم 💻","المهندس أقصى طموحه يحسب مساحة غرفة، ركزوا معنا شوي 📐"],
+  engineers:["المهندسين يقولون: احسبها صح يا دكتور ⚙️","احفظوا زين، تراه سؤال مو كتاب طب كامل 📚","يا دكتور، الجواب مو تشخيص مريض، عطنا الخلاصة 😏","من كثر ما جلستم بالمكتبة نسيتوا التفكير بسرعة ⏱️","هذا مو امتحان شفوي، ركزوا وخلصونا 🎓","خلوكم على التشريح، الأسئلة هذي أكبر من تخصصكم 🔬"]
+};
+const WIN_TAUNTS = {
+  doctors:"الدكاترة فازوا! التشخيص كان صح من أول مرة 🩺🏆",
+  engineers:"المهندسين فازوا! الحسابات ما تكذب ⚙️🏆"
+};
+function randomTaunt(t){ const a=TAUNTS[t]||TAUNTS.doctors; return a[Math.floor(Math.random()*a.length)]; }
+
+// ---------- الصوت ----------
+let audioCtx = null, soundOn = store.get("sound", true);
+function beep(freq, dur, type, gain, when){
+  if(!soundOn) return;
+  try{
+    audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state === "suspended") audioCtx.resume();
+    const t = audioCtx.currentTime + (when||0);
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = type||"sine"; o.frequency.setValueAtTime(freq, t);
+    g.gain.setValueAtTime(gain||0.12, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    o.connect(g).connect(audioCtx.destination);
+    o.start(t); o.stop(t + dur + 0.02);
+  }catch(e){}
+}
+const sfx = {
+  click(){ beep(600,.08,"triangle",.08); },
+  right(){ beep(660,.12,"sine",.14); beep(880,.16,"sine",.14,.1); },
+  wrong(){ beep(220,.25,"sawtooth",.07); beep(160,.3,"sawtooth",.07,.12); },
+  tick(){ beep(1000,.05,"square",.04); },
+  win(){ [523,659,784,1047].forEach((f,i)=>beep(f,.22,"triangle",.15,i*.13)); },
+  lose(){ [392,330,262].forEach((f,i)=>beep(f,.25,"triangle",.12,i*.16)); }
+};
+function renderSound(){ $("soundBtn").textContent = soundOn ? "🔊" : "🔇"; }
+$("soundBtn").onclick = ()=>{ soundOn = !soundOn; store.set("sound", soundOn); renderSound(); if(soundOn) sfx.click(); };
+renderSound();
+
+// ---------- أدوات ----------
+async function api(path, opts){
+  const r = await fetch(path, opts);
+  const d = await r.json().catch(()=>({}));
+  if(!r.ok) throw new Error(d.error || "صار خطأ");
+  return d;
+}
+const post = (path, body)=>api(path,{ method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body) });
+let shownSection = null;
+function show(id){
+  if(shownSection === id) return;
+  shownSection = id;
+  ["home","waiting","countdown","match","result"].forEach(s=>$(s).classList.toggle("hidden", s!==id));
+  window.scrollTo({top:0});
+}
+function esc(s){ return String(s||"").replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+// ---------- الرئيسية ----------
+function renderTeamPick(){
+  $("pickDoc").classList.toggle("sel", team==="doctors");
+  $("pickEng").classList.toggle("sel", team==="engineers");
+}
+$("pickDoc").onclick = ()=>{ team="doctors"; store.set("team",team); renderTeamPick(); sfx.click(); };
+$("pickEng").onclick = ()=>{ team="engineers"; store.set("team",team); renderTeamPick(); sfx.click(); };
+$("nameInput").value = store.get("name","");
+$("nameInput").addEventListener("change", e=>store.set("name", e.target.value.trim()));
+
+function renderCats(all){
+  if(!cats || !cats.length) cats = [...all];
+  $("cats").innerHTML = "";
+  all.forEach(c=>{
+    const b = document.createElement("button");
+    b.className = "cat" + (cats.includes(c) ? " on" : "");
+    b.textContent = c;
+    b.onclick = ()=>{
+      if(cats.includes(c)){
+        if(cats.length <= 2){ $("homeMsg").textContent = "اختر نوعين على الأقل عشان تتنوع الأسئلة"; return; }
+        cats = cats.filter(x=>x!==c);
+      } else cats.push(c);
+      store.set("cats", cats); $("homeMsg").textContent = "";
+      renderCats(all); sfx.click();
+    };
+    $("cats").appendChild(b);
+  });
+}
+
+let lastStateJson = "";
+async function refreshHome(){
+  try{
+    const s = await api("/api/state");
+    $("onlineNum").textContent = s.online;
+    const j = JSON.stringify([s.teams, s.leaderboard]);
+    if(j === lastStateJson) return;
+    lastStateJson = j;
+    $("docPts").textContent = s.teams.doctors.points;
+    $("engPts").textContent = s.teams.engineers.points;
+    $("docWins").textContent = s.teams.doctors.wins + " فوز · " + s.teams.doctors.matches + " مباراة";
+    $("engWins").textContent = s.teams.engineers.wins + " فوز · " + s.teams.engineers.matches + " مباراة";
+    $("ropeFill").style.width = s.teams.rope + "%";
+    $("ropeKnot").style.right = s.teams.rope + "%";
+    const d = s.teams.doctors.points, e = s.teams.engineers.points;
+    $("ropeMsg").textContent =
+      d===e ? (d===0 ? "الحبل بالنص… أول مباراة تحسم!" : "تعادل! الحبل ما تحرك، من يكسر التعادل؟ 😤") :
+      d>e ? "الدكاترة شادين الحبل لجهتهم 🩺💪" : "المهندسين شادين الحبل لجهتهم ⚙️💪";
+    if(!$("cats").children.length) renderCats(s.categories);
+    const lb = $("leaderboard");
+    if(!s.leaderboard.length){ lb.innerHTML = '<div class="empty">لسا ما فيه أبطال… كن أول واحد!</div>'; }
+    else lb.innerHTML = s.leaderboard.slice(0,10).map((p,i)=>
+      `<div class="lbRow"><span class="rank">${["👑","🥈","🥉"][i]||(i+1)}</span>
+       <span class="nm">${esc(p.name)}</span>
+       <span class="tm ${TEAM[p.team].cls}">${TEAM[p.team].emoji} ${TEAM[p.team].name}</span>
+       <span class="sc">${p.points}</span></div>`).join("");
+  }catch(e){}
+}
+setInterval(()=>{ if(!$("home").classList.contains("hidden")) refreshHome(); }, 4000);
+setInterval(()=>{ post("/api/presence",{playerId}).then(d=>{ $("onlineNum").textContent = d.online; }).catch(()=>{}); }, 10000);
+post("/api/presence",{playerId}).catch(()=>{});
+renderTeamPick();
+refreshHome();
+
+// تحدي وارد من رابط
+async function checkChallenge(){
+  if(!challengeCode) return;
+  try{
+    const ch = await api(`/api/challenge?code=${encodeURIComponent(challengeCode)}&playerId=${playerId}`);
+    if(ch.mine) return;
+    const b = $("challengeBanner");
+    b.classList.remove("hidden");
+    b.textContent = `${TEAM[ch.hostTeam].emoji} ${ch.hostName||"صديقك"} من ${TEAM[ch.hostTeam].name} يتحداك! اختر الفريق الثاني والعب ضده ⚔️`;
+    if(!team){ team = ch.hostTeam==="doctors" ? "engineers" : "doctors"; renderTeamPick(); }
+  }catch(e){
+    const b = $("challengeBanner");
+    b.classList.remove("hidden");
+    b.textContent = "رابط التحدي انتهى أو مو موجود، العب مباراة عادية 👇";
+    challengeCode = null;
+  }
+}
+checkChallenge();
+
+function myInfo(){
+  return { playerId, team, name: $("nameInput").value.trim(), cats };
+}
+function requireTeam(){
+  if(team) return true;
+  $("homeMsg").textContent = "اختر فريقك أول: دكتور ولا مهندس؟ 👆";
+  return false;
+}
+
+// ---------- اللعب ----------
+$("playBtn").onclick = async ()=>{
+  if(!requireTeam()) return;
+  sfx.click();
+  $("homeMsg").textContent = "";
+  try{
+    if(challengeCode){
+      const d = await post("/api/challenge/join", { ...myInfo(), code: challengeCode });
+      challengeCode = null;
+      startMatch(d.matchId);
+      return;
+    }
+    const d = await post("/api/join", myInfo());
+    if(d.matchId) startMatch(d.matchId);
+    else startWaiting("queue");
+  }catch(e){ challengeCode = null; $("homeMsg").textContent = e.message; }
+};
+
+$("challengeBtn").onclick = async ()=>{
+  if(!requireTeam()) return;
+  sfx.click();
+  try{
+    const d = await post("/api/challenge", myInfo());
+    myChallengeCode = d.code;
+    startWaiting("challenge");
+  }catch(e){ $("homeMsg").textContent = e.message; }
+};
+
+function shareText(text){
+  const url = location.origin + location.pathname;
+  if(navigator.share){ navigator.share({ title:"الدكاترة ضد المهندسين", text, url }).catch(()=>{}); }
+  else{
+    navigator.clipboard && navigator.clipboard.writeText(text + "\n" + url);
+    $("homeMsg").textContent = "انسخنا لك النص والرابط، الصقه وشاركه 📣";
+  }
+}
+$("shareBtn").onclick = ()=>shareText("🩺⚙️ الدكاترة ضد المهندسين! ألغاز وذكاء ورياضيات، من أذكى؟ العب معي:");
+
+function startWaiting(mode){
+  waitMode = mode;
+  show("waiting");
+  $("waitEmoji").textContent = TEAM[team].emoji;
+  $("computerBtn").classList.add("hidden");
+  $("copyChallengeBtn").classList.toggle("hidden", mode!=="challenge");
+  $("waitTitle").textContent = mode==="challenge"
+    ? "أرسل الرابط لصديقك وانتظره يدخل…"
+    : "ندور لك خصم من الفريق الثاني…";
+  $("waitTaunt").textContent = randomTaunt(team);
+  clearInterval(tauntTimer);
+  tauntTimer = setInterval(()=>{ $("waitTaunt").textContent = randomTaunt(team); }, 6000);
+  clearInterval(pollTimer);
+  pollTimer = setInterval(pollWaiting, 1200);
+  pollWaiting();
+}
+async function pollWaiting(){
+  try{
+    if(waitMode === "challenge"){
+      const ch = await api(`/api/challenge?code=${myChallengeCode}&playerId=${playerId}`);
+      if(ch.matchId){ stopWaiting(); startMatch(ch.matchId); }
+      $("waitSub").textContent = "الرابط جاهز، أول ما يدخل صديقك تبدأ المباراة";
+    } else {
+      const d = await api(`/api/queue?playerId=${playerId}`);
+      if(d.matchId){ stopWaiting(); startMatch(d.matchId); return; }
+      if(!d.inQueue){ await post("/api/join", myInfo()).catch(()=>{}); return; }
+      $("waitSub").textContent = `انتظرت ${d.waitedSec} ثانية · بالطابور ${d.waiting}`;
+      if(d.canComputer) $("computerBtn").classList.remove("hidden");
+    }
+  }catch(e){ $("waitMsg").textContent = e.message; }
+}
+function stopWaiting(){ clearInterval(pollTimer); clearInterval(tauntTimer); }
+$("cancelWaitBtn").onclick = async ()=>{
+  stopWaiting();
+  try{
+    if(waitMode==="challenge" && myChallengeCode) await post("/api/challenge/cancel",{playerId, code:myChallengeCode});
+    else await post("/api/cancel",{playerId});
+  }catch(e){}
+  myChallengeCode = null;
+  show("home"); refreshHome();
+};
+$("computerBtn").onclick = async ()=>{
+  try{
+    const d = await post("/api/computer", myInfo());
+    stopWaiting(); startMatch(d.matchId);
+  }catch(e){ $("waitMsg").textContent = e.message; }
+};
+$("copyChallengeBtn").onclick = ()=>{
+  const url = location.origin + location.pathname + "?challenge=" + myChallengeCode;
+  const text = `${TEAM[team].emoji} أنا من ${TEAM[team].name} وأتحداك! ادخل والعب ضدي:\n${url}`;
+  if(navigator.share) navigator.share({ title:"تحدي الدكاترة ضد المهندسين", text }).catch(()=>{});
+  else if(navigator.clipboard){ navigator.clipboard.writeText(text); $("waitMsg").textContent = "انسخنا رابط التحدي، أرسله لصديقك 🔗"; }
+};
+
+// ---------- المباراة ----------
+const LETTERS = ["أ","ب","ج","د"];
+const REACTS = ["👏","😂","🔥","😮","😤","🤝"];
+$("reacts").innerHTML = REACTS.map(e=>`<button class="reactBtn" data-e="${e}">${e}</button>`).join("");
+document.querySelectorAll(".reactBtn").forEach(b=>{
+  b.onclick = ()=>{ if(matchId) post("/api/react",{matchId, playerId, emoji:b.dataset.e}).catch(()=>{}); };
+});
+
+function startMatch(id){
+  matchId = id; lastQIndex = -2; lastReactSeq = 0; lastState = null;
+  clearInterval(pollTimer);
+  pollTimer = setInterval(pollMatch, 700);
+  pollMatch();
+}
+async function pollMatch(){
+  if(!matchId) return;
+  try{
+    const s = await api(`/api/match/${matchId}?playerId=${playerId}`);
+    lastState = s;
+    renderMatch(s);
+    if(s.finished){ clearInterval(pollTimer); renderResult(s); }
+  }catch(e){}
+}
+function progIcons(prog){
+  return prog.map(p=>({ "صح":"🟢","خطأ":"🔴","فاضي":"⚪","جاوب":"🟡","ينتظر":"⚪" }[p]||"⚪")).join("");
+}
+function renderMatch(s){
+  // ردود الفعل
+  (s.reactions||[]).forEach(r=>{
+    if(r.seq > lastReactSeq){
+      lastReactSeq = r.seq;
+      const el = document.createElement("div");
+      el.className = "floatReact"; el.textContent = r.emoji;
+      el.style[r.mine ? "right" : "left"] = (30 + Math.random()*40) + "px";
+      document.body.appendChild(el);
+      setTimeout(()=>el.remove(), 1900);
+    }
+  });
+
+  if(s.startInMs > 0){
+    show("countdown");
+    $("countNum").textContent = Math.ceil(s.startInMs/1000);
+    if(lastQIndex !== -1){ lastQIndex = -1; $("countTaunt").textContent = randomTaunt(s.me.team); }
+    return;
+  }
+  show("match");
+  const meCard = $("meCard"), oppCard = $("oppCard");
+  meCard.className = "pcard " + TEAM[s.me.team].cls;
+  oppCard.className = "pcard " + TEAM[s.opp.team].cls;
+  $("meName").textContent = `${TEAM[s.me.team].emoji} ${s.me.name} (أنت)`;
+  $("oppName").textContent = `${TEAM[s.opp.team].emoji} ${s.opp.name}${s.opp.bot?" 🤖":""}`;
+  $("meScore").textContent = s.me.score;
+  $("oppScore").textContent = s.opp.score;
+  $("meProg").textContent = progIcons(s.me.progress);
+  $("oppProg").textContent = progIcons(s.opp.progress);
+
+  const secs = Math.ceil(s.qEndsInMs/1000);
+  const tn = $("timerNum");
+  tn.textContent = s.inReveal ? "⏸️" : secs;
+  tn.classList.toggle("low", !s.inReveal && secs <= 3);
+  if(!s.inReveal && secs <= 3 && secs >= 1 && tn.dataset.last !== String(secs) && s.myChoice===null){
+    tn.dataset.last = String(secs); sfx.tick();
+  }
+
+  if(s.qIndex !== lastQIndex){
+    lastQIndex = s.qIndex;
+    $("matchTaunt").textContent = randomTaunt(s.me.team);
+    $("qCat").textContent = s.question.cat;
+    $("qNum").textContent = `سؤال ${s.qIndex+1} من ${s.qCount}`;
+    $("qText").textContent = s.question.text;
+    $("explain").style.visibility = "hidden";
+    const opts = $("opts");
+    opts.innerHTML = "";
+    s.question.options.forEach((o,i)=>{
+      const b = document.createElement("button");
+      b.className = "opt";
+      b.innerHTML = `<span class="letter">${LETTERS[i]}</span>${esc(o)}`;
+      b.onclick = async ()=>{
+        document.querySelectorAll(".opt").forEach(x=>x.disabled = true);
+        b.classList.add("picked"); sfx.click();
+        try{ await post("/api/answer",{matchId, playerId, choice:i}); }catch(e){}
+        pollMatch();
+      };
+      opts.appendChild(b);
+    });
+  }
+
+  // حالة الأزرار
+  const btns = document.querySelectorAll(".opt");
+  btns.forEach((b,i)=>{
+    b.classList.toggle("picked", s.myChoice === i && !s.inReveal);
+    if(s.myChoice !== null) b.disabled = true;
+    if(s.inReveal && s.question.correct !== null){
+      b.disabled = true;
+      if(i === s.question.correct) b.classList.add("right");
+      else if(i === s.myChoice) b.classList.add("wrong");
+    }
+  });
+  if(s.inReveal && s.question.explain){
+    const ex = $("explain");
+    if(ex.style.visibility === "hidden"){
+      ex.style.visibility = "visible";
+      const mineRight = s.myChoice === s.question.correct;
+      ex.textContent = (s.myChoice===null ? "⏰ راح عليك الوقت! " : mineRight ? "✅ صح! " : "❌ خطأ! ") + s.question.explain;
+      if(s.myChoice !== null) mineRight ? sfx.right() : sfx.wrong();
+    }
+  }
+}
+
+function renderResult(s){
+  show("result");
+  const r = s.result;
+  $("resultEmoji").textContent = r.draw ? "🤝" : r.iWon ? "🏆" : "😅";
+  $("resultTitle").textContent = r.draw ? "تعادل! الحبل ما تحرك" :
+    r.iWon ? `فزت يا بطل ${TEAM[s.me.team].name}! ${TEAM[s.me.team].emoji}` :
+    `خسرت… ${TEAM[s.opp.team].name} كسبوا الجولة`;
+  $("resultReason").textContent = s.cancelled ? r.reason : (r.iWon||r.draw ? r.reason : "لا تزعل، الانتقام بالمباراة الجاية 😤");
+  $("finMeCard").className = "pcard " + TEAM[s.me.team].cls;
+  $("finOppCard").className = "pcard " + TEAM[s.opp.team].cls;
+  $("finMeName").textContent = `${TEAM[s.me.team].emoji} ${s.me.name}`;
+  $("finOppName").textContent = `${TEAM[s.opp.team].emoji} ${s.opp.name}`;
+  $("finMeScore").textContent = r.myScore;
+  $("finOppScore").textContent = r.oppScore;
+  $("resultTaunt").textContent = r.draw ? "تعادل عادل… بس أكيد فيه واحد أذكى، العبوا مرة ثانية!" :
+    WIN_TAUNTS[r.iWon ? s.me.team : s.opp.team];
+  const st = r.myStats;
+  $("myStats").textContent = `إجاباتك الصح: ${st.correct} من ${s.qCount}` +
+    (st.avgSec ? ` · متوسط سرعتك ${st.avgSec} ثانية` : "");
+  $("review").innerHTML = r.review.map((q,i)=>{
+    const ok = q.myChoice === q.correct;
+    return `<div class="reviewItem">
+      <div class="q">${i+1}. ${esc(q.text)} <span style="opacity:.6;font-size:13px">(${esc(q.cat)})</span></div>
+      <div class="a">${q.myChoice===null ? "⏰ ما جاوبت" : ok ? "✅ جاوبت صح: " + esc(q.options[q.correct]) :
+        "❌ جاوبت: " + esc(q.options[q.myChoice]) + " · الصح: " + esc(q.options[q.correct])}</div>
+      <div class="ex">${esc(q.explain)}</div></div>`;
+  }).join("");
+  if(r.iWon) sfx.win(); else if(!r.draw) sfx.lose();
+  refreshHome();
+}
+$("againBtn").onclick = ()=>{ show("home"); $("playBtn").click(); };
+$("homeBtn").onclick = ()=>{ show("home"); refreshHome(); };
+$("shareResultBtn").onclick = ()=>{
+  const s = lastState; if(!s) return;
+  const r = s.result;
+  shareText(r.iWon
+    ? `🏆 فزت ${r.myScore} ضد ${r.oppScore} في الدكاترة ضد المهندسين! أنا مع ${TEAM[s.me.team].name} ${TEAM[s.me.team].emoji} من يقدر علي؟`
+    : `🩺⚙️ لعبت الدكاترة ضد المهندسين وخسرت ${r.myScore} ضد ${r.oppScore}… أبي انتقام! من يلعب معي؟`);
+};
+</script>
+</body>
+</html>
