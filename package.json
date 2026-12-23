@@ -1,0 +1,1 @@
+{"description":"الدكاترة ضد المهندسين — Doctors vs Engineers: لعبة أسئلة مباشرة بين فريقين","engines":{"node":">=18"},"main":"server.js","name":"doctors-vs-engineers","scripts":{"start":"node server.js"},"version":"1.0.0"}
