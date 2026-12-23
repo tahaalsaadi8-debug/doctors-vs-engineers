@@ -315,7 +315,7 @@ body[data-team="engineers"] .resultBox h2{font-family:var(--f-eng);font-weight:8
 .finalScore .pcard .sc{font-size:42px}
 .finStamp{font-family:var(--f-eng);font-weight:800;font-size:20px;color:var(--stamp);border:2px solid var(--stamp);border-radius:6px;padding:3px 8px;transform:rotate(-10deg);background:#FFFDF8}
 #myStats{font-weight:700;margin-bottom:14px}
-.reviewItem{background:#fff;border:1.5px solid #DCE5EF;border-radius:14px;padding:11px 14px;margin-bottom:9px;text-align:right}
+.reviewItem{background:#fff;border:1.5px solid #DCE5EF;border-radius:14px;padding:11px 14px;margin-bottom:9px;text-align:start}
 .reviewItem .q{font-weight:900;margin-bottom:4px;line-height:1.5}
 .reviewItem .q span{opacity:1!important;color:var(--ink-2)}
 .reviewItem .a{font-weight:700;font-size:15px}
@@ -330,6 +330,17 @@ body[data-team="engineers"] .resultBox h2{font-family:var(--f-eng);font-weight:8
   .teamBtn{font-size:16px}
   .opt{font-size:16px}
 }
+/* الإنجليزية LTR: العيادة يسار والمخطط يمين */
+html[dir="ltr"] body::before{right:auto;left:0}
+html[dir="ltr"] body::after{left:auto;right:0}
+html[dir="ltr"] .stamp{transform:translateX(50%) rotate(-11deg)}
+html[dir="ltr"] .ropeFill{transform-origin:left center}
+html[dir="ltr"] .side.doc .deco{right:auto;left:-26px;transform:rotate(-12deg)}
+html[dir="ltr"] .side.eng .deco{left:auto;right:8px;transform:rotate(8deg)}
+html[dir="ltr"] .side.eng::before{left:auto;right:0;background-position:right top,right top}
+html[dir="ltr"] .pcard.eng::after{left:auto;right:0;border-left:0;border-right:3px solid var(--orange)}
+.langBtn{background:#fff;border:1.5px solid #C9D6E4;border-radius:999px;min-width:44px;height:44px;padding:0 12px;font-size:15px;font-weight:900;color:var(--ink);transition:transform 140ms var(--ease-out)}
+.langBtn:active{transform:scale(.94)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:1ms!important}
 }
@@ -353,21 +364,22 @@ body[data-team="engineers"] .resultBox h2{font-family:var(--f-eng);font-weight:8
 
 <div class="wrap">
   <div class="topbar">
-    <div class="online"><span class="dot"></span><span id="onlineNum">–</span> متصل الحين</div>
+    <div class="online"><span class="dot"></span><span id="onlineNum">–</span> <span id="onlineLbl">متصل الحين</span></div>
     <span class="enLine" lang="en" dir="ltr">DOCTORS <i>vs</i> ENGINEERS</span>
+    <button class="langBtn" id="langBtn" type="button" aria-label="Switch language">EN</button>
     <button class="iconbtn" id="soundBtn" aria-label="الصوت">🔊</button>
   </div>
 
   <!-- الرئيسية -->
   <section id="home">
-    <h1 class="srOnly">الدكاترة ضد المهندسين</h1>
+    <h1 class="srOnly" id="srTitle">الدكاترة ضد المهندسين</h1>
     <div class="arena" id="arena">
       <div class="side doc" aria-hidden="true"><svg class="ico deco"><use href="#i-cross"/></svg></div>
       <div class="side eng" aria-hidden="true"><svg class="ico sq deco"><use href="#i-ruler"/></svg></div>
 
       <div class="head doc">
         <svg class="ico worldIcon" id="docIcon" aria-hidden="true"><use href="#i-heart"/></svg>
-        <h2>الدكاترة</h2>
+        <h2 id="docHead">الدكاترة</h2>
         <svg class="ecg draw" id="docEcg" viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24H58l6-8 6 8H86l5 6 7-26 7 32 5-12H130l6-6 6 6H200" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg>
         <div class="score"><span class="pts" id="docPts">0</span><span class="ptsLbl">نقطة</span></div>
         <div class="wins" id="docWins">0 فوز</div>
@@ -375,16 +387,16 @@ body[data-team="engineers"] .resultBox h2{font-family:var(--f-eng);font-weight:8
 
       <div class="head eng">
         <svg class="ico sq worldIcon" id="engIcon" aria-hidden="true"><use href="#i-gear"/></svg>
-        <h2>المهندسين</h2>
-        <div class="dim" aria-hidden="true">٧ أسئلة</div>
+        <h2 id="engHead">المهندسين</h2>
+        <div class="dim" id="dimQ" aria-hidden="true">٧ أسئلة</div>
         <div class="score"><span class="pts" id="engPts">0</span><span class="ptsLbl">نقطة</span></div>
         <div class="wins" id="engWins">0 فوز</div>
       </div>
 
-      <div class="stamp" aria-hidden="true"><b>ضد</b></div>
+      <div class="stamp" aria-hidden="true"><b id="stampTxt">ضد</b></div>
 
       <div class="ropeRow">
-        <div class="rope" role="img" aria-label="شد الحبل بين الفريقين">
+        <div class="rope" role="img" id="ropeImg" aria-label="شد الحبل بين الفريقين">
           <div class="ropeTrack"><div class="ropeFill" id="ropeFill"></div></div>
           <div class="knot" id="ropeKnot"><span class="mark"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg></span></div>
         </div>
@@ -395,18 +407,18 @@ body[data-team="engineers"] .resultBox h2{font-family:var(--f-eng);font-weight:8
         <button class="teamBtn doc" id="pickDoc" type="button" aria-pressed="false">
           <span class="selTag" aria-hidden="true">✓ فريقك</span>
           <span class="tIcons" aria-hidden="true"><svg class="ico"><use href="#i-steth"/></svg><svg class="ico"><use href="#i-syringe"/></svg></span>
-          أنا دكتور
+          <span id="pickDocLbl">أنا دكتور</span>
           <svg class="miniEcg" viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24H58l6-8 6 8H86l5 6 7-26 7 32 5-12H130l6-6 6 6H200" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>
-          <small>نشخّص السؤال ونعالجه</small>
+          <small id="pickDocSub">نشخّص السؤال ونعالجه</small>
         </button>
       </div>
       <div class="pick eng">
         <button class="teamBtn eng" id="pickEng" type="button" aria-pressed="false">
           <span class="selTag" aria-hidden="true">✓ فريقك</span>
           <span class="tIcons" aria-hidden="true"><svg class="ico sq"><use href="#i-helmet"/></svg><svg class="ico sq"><use href="#i-wrench"/></svg></span>
-          أنا مهندس
-          <span class="dim dimMini" aria-hidden="true">١٢ ثانية</span>
-          <small>نحسبها صح ونبني الفوز</small>
+          <span id="pickEngLbl">أنا مهندس</span>
+          <span class="dim dimMini" id="dimSec" aria-hidden="true">١٢ ثانية</span>
+          <small id="pickEngSub">نحسبها صح ونبني الفوز</small>
         </button>
       </div>
     </div>
@@ -414,8 +426,8 @@ body[data-team="engineers"] .resultBox h2{font-family:var(--f-eng);font-weight:8
     <div id="challengeBanner" class="taunt hidden" aria-live="polite"></div>
 
     <div class="console">
-      <p class="tagline">ألغاز، معلومات عامة، ذكاء ورياضيات: 7 أسئلة ضد لاعب من الفريق الثاني… من أذكى؟</p>
-      <label for="nameInput" class="srOnly">اسمك</label>
+      <p class="tagline" id="tagline">ألغاز، معلومات عامة، ذكاء ورياضيات: 7 أسئلة ضد لاعب من الفريق الثاني… من أذكى؟</p>
+      <label for="nameInput" class="srOnly" id="nameLbl">اسمك</label>
       <input class="nameInput" id="nameInput" maxlength="20" placeholder="اسمك (اختياري) ✏️" autocomplete="off">
       <div class="pickLabel" id="catsLabel">أنواع الأسئلة (نوعين على الأقل)</div>
       <div class="cats" id="cats" role="group" aria-labelledby="catsLabel"></div>
@@ -428,7 +440,7 @@ body[data-team="engineers"] .resultBox h2{font-family:var(--f-eng);font-weight:8
     </div>
 
     <div class="board">
-      <h3>🏆 صدارة اللاعبين</h3>
+      <h3 id="boardTitle">🏆 صدارة اللاعبين</h3>
       <div id="leaderboard"><div class="empty">لسا ما فيه أبطال… كن أول واحد!</div></div>
     </div>
   </section>
@@ -458,7 +470,7 @@ body[data-team="engineers"] .resultBox h2{font-family:var(--f-eng);font-weight:8
   <section id="match" class="hidden">
     <div class="scoreBar">
       <div class="pcard" id="meCard"><div class="nm" id="meName">أنت</div><div class="sc" id="meScore">0</div><div class="prog" id="meProg"></div></div>
-      <div class="timerWrap"><div class="timerNum" id="timerNum">12</div><div class="timerLbl">ثانية</div></div>
+      <div class="timerWrap"><div class="timerNum" id="timerNum">12</div><div class="timerLbl" id="timerLbl">ثانية</div></div>
       <div class="pcard" id="oppCard"><div class="nm" id="oppName">الخصم</div><div class="sc" id="oppScore">0</div><div class="prog" id="oppProg"></div></div>
     </div>
     <div class="taunt" id="matchTaunt"></div>
@@ -477,7 +489,7 @@ body[data-team="engineers"] .resultBox h2{font-family:var(--f-eng);font-weight:8
       <div id="resultReason"></div>
       <div class="finalScore">
         <div class="pcard" id="finMeCard"><div class="nm" id="finMeName"></div><div class="sc" id="finMeScore">0</div></div>
-        <div class="finStamp">ضد</div>
+        <div class="finStamp" id="finStamp">ضد</div>
         <div class="pcard" id="finOppCard"><div class="nm" id="finOppName"></div><div class="sc" id="finOppScore">0</div></div>
       </div>
       <div class="taunt" id="resultTaunt"></div>
@@ -489,7 +501,7 @@ body[data-team="engineers"] .resultBox h2{font-family:var(--f-eng);font-weight:8
       </div>
     </div>
     <div class="board">
-      <h3>📝 مراجعة الإجابات</h3>
+      <h3 id="reviewTitle">📝 مراجعة الإجابات</h3>
       <div id="review"></div>
     </div>
   </section>
@@ -508,21 +520,147 @@ let team = store.get("team", null);
 let cats = store.get("cats", null);
 let matchId = null, pollTimer = null, lastState = null, lastQIndex = -2, lastReactSeq = 0;
 let challengeCode = new URLSearchParams(location.search).get("challenge");
-let myChallengeCode = null, waitMode = null, tauntTimer = null;
+let myChallengeCode = null, waitMode = null, tauntTimer = null, lastChallenge = null;
+
+
+// ---------- اللغة ----------
+let lang = store.get("lang", "ar") === "en" ? "en" : "ar";
+let allCats = null;
+const CAT_EN = {"ألغاز":"Riddles","معلومات عامة":"General Knowledge","ذكاء ومنطق":"Logic & IQ","رياضيات":"Math"};
+const L = {
+ar:{ online:"متصل الحين", sound:"الصوت", title:"الدكاترة ضد المهندسين 🩺⚙️ Doctors vs Engineers",
+  doctors:"الدكاترة", engineers:"المهندسين", dimQ:"٧ أسئلة", pts:"نقطة", stamp:"ضد",
+  ropeAria:"شد الحبل بين الفريقين", yourTeam:"✓ فريقك", pickDoc:"أنا دكتور", pickDocSub:"نشخّص السؤال ونعالجه",
+  pickEng:"أنا مهندس", dimSec:"١٢ ثانية", pickEngSub:"نحسبها صح ونبني الفوز",
+  tagline:"ألغاز، معلومات عامة، ذكاء ورياضيات: 7 أسئلة ضد لاعب من الفريق الثاني… من أذكى؟",
+  nameLbl:"اسمك", namePh:"اسمك (اختياري) ✏️", catsLabel:"أنواع الأسئلة (نوعين على الأقل)",
+  play:"العب مباشرة ⚔️", challenge:"تحدَّ صديقك 🔗", share:"شارك اللعبة 📣",
+  board:"🏆 صدارة اللاعبين", empty:"لسا ما فيه أبطال… كن أول واحد!",
+  waitQueue:"ندور لك خصم من الفريق الثاني…", waitChallenge:"أرسل الرابط لصديقك وانتظره يدخل…",
+  computer:"العب ضد الكمبيوتر 🤖", copyChallenge:"انسخ رابط التحدي 🔗", cancel:"إلغاء ✖️",
+  sec:"ثانية", again:"العب مرة ثانية 🔁", shareResult:"شارك نتيجتك 📣", home:"الرئيسية 🏠",
+  review:"📝 مراجعة الإجابات", err:"صار خطأ", minCats:"اختر نوعين على الأقل عشان تتنوع الأسئلة",
+  winsMatches:(w,m)=>`${w} فوز · ${m} مباراة`,
+  ropeTie0:"الحبل بالنص… أول مباراة تحسم!", ropeTie:"تعادل! الحبل ما تحرك، من يكسر التعادل؟ 😤",
+  ropeDoc:"الدكاترة شادين الحبل لجهتهم 🩺💪", ropeEng:"المهندسين شادين الحبل لجهتهم ⚙️💪",
+  chalBanner:(e,n,t)=>`${e} ${n||"صديقك"} من ${t} يتحداك! اختر الفريق الثاني والعب ضده ⚔️`,
+  chalGone:"رابط التحدي انتهى أو مو موجود، العب مباراة عادية 👇",
+  pickTeamFirst:"اختر فريقك أول: دكتور ولا مهندس؟ 👆",
+  shareTitle:"الدكاترة ضد المهندسين", copiedShare:"انسخنا لك النص والرابط، الصقه وشاركه 📣",
+  shareGame:"🩺⚙️ الدكاترة ضد المهندسين! ألغاز وذكاء ورياضيات، من أذكى؟ العب معي:",
+  chalReady:"الرابط جاهز، أول ما يدخل صديقك تبدأ المباراة",
+  waited:(sec,w)=>`انتظرت ${sec} ثانية · بالطابور ${w}`,
+  chalText:(e,t)=>`${e} أنا من ${t} وأتحداك! ادخل والعب ضدي:`,
+  chalCopied:"انسخنا رابط التحدي، أرسله لصديقك 🔗",
+  you:"(أنت)", qNum:(i,n)=>`سؤال ${i} من ${n}`,
+  timeUp:"⏰ راح عليك الوقت! ", right:"✅ صح! ", wrong:"❌ خطأ! ",
+  draw:"تعادل! الحبل ما تحرك", won:t=>`فزت يا بطل ${t}!`, lost:t=>`خسرت… ${t} كسبوا الجولة`,
+  noSad:"لا تزعل، الانتقام بالمباراة الجاية 😤",
+  drawTaunt:"تعادل عادل… بس أكيد فيه واحد أذكى، العبوا مرة ثانية!",
+  myStats:(c,n)=>`إجاباتك الصح: ${c} من ${n}`, avgSpeed:a=>` · متوسط سرعتك ${a} ثانية`,
+  noAnswer:"⏰ ما جاوبت", answeredRight:a=>`✅ جاوبت صح: ${a}`, answeredWrong:(a,c)=>`❌ جاوبت: ${a} · الصح: ${c}`,
+  shareWin:(a,b,t,e)=>`🏆 فزت ${a} ضد ${b} في الدكاترة ضد المهندسين! أنا مع ${t} ${e} من يقدر علي؟`,
+  shareLose:(a,b)=>`🩺⚙️ لعبت الدكاترة ضد المهندسين وخسرت ${a} ضد ${b}… أبي انتقام! من يلعب معي؟` },
+en:{ online:"online now", sound:"Sound", title:"Doctors vs Engineers 🩺⚙️ الدكاترة ضد المهندسين",
+  doctors:"Doctors", engineers:"Engineers", dimQ:"7 QUESTIONS", pts:"points", stamp:"VS",
+  ropeAria:"Tug of war between the two teams", yourTeam:"✓ Your team", pickDoc:"I'm a Doctor", pickDocSub:"We diagnose the question and treat it",
+  pickEng:"I'm an Engineer", dimSec:"12 SECONDS", pickEngSub:"We calculate it right and build the win",
+  tagline:"Riddles, general knowledge, logic and math: 7 questions against a player from the other team… who's smarter?",
+  nameLbl:"Your name", namePh:"Your name (optional) ✏️", catsLabel:"Question types (at least two)",
+  play:"Play live ⚔️", challenge:"Challenge a friend 🔗", share:"Share the game 📣",
+  board:"🏆 Player leaderboard", empty:"No champions yet… be the first!",
+  waitQueue:"Finding you an opponent from the other team…", waitChallenge:"Send the link to your friend and wait for them…",
+  computer:"Play vs computer 🤖", copyChallenge:"Copy challenge link 🔗", cancel:"Cancel ✖️",
+  sec:"seconds", again:"Play again 🔁", shareResult:"Share your result 📣", home:"Home 🏠",
+  review:"📝 Answer review", err:"Something went wrong", minCats:"Pick at least two types so questions stay varied",
+  winsMatches:(w,m)=>`${w} wins · ${m} matches`,
+  ropeTie0:"The rope is in the middle… first match decides!", ropeTie:"Tied! The rope hasn't moved, who breaks the tie? 😤",
+  ropeDoc:"Doctors are pulling the rope their way 🩺💪", ropeEng:"Engineers are pulling the rope their way ⚙️💪",
+  chalBanner:(e,n,t)=>`${e} ${n||"Your friend"} from the ${t} challenges you! Pick the other team and play ⚔️`,
+  chalGone:"That challenge link expired or doesn't exist, play a normal match 👇",
+  pickTeamFirst:"Pick your team first: Doctor or Engineer? 👆",
+  shareTitle:"Doctors vs Engineers", copiedShare:"We copied the text and link for you, paste and share 📣",
+  shareGame:"🩺⚙️ Doctors vs Engineers! Riddles, logic and math, who's smarter? Play with me:",
+  chalReady:"Link is ready, the match starts as soon as your friend joins",
+  waited:(sec,w)=>`Waited ${sec}s · ${w} in queue`,
+  chalText:(e,t)=>`${e} I'm with the ${t} and I challenge you! Come play against me:`,
+  chalCopied:"We copied the challenge link, send it to your friend 🔗",
+  you:"(you)", qNum:(i,n)=>`Question ${i} of ${n}`,
+  timeUp:"⏰ Time's up! ", right:"✅ Correct! ", wrong:"❌ Wrong! ",
+  draw:"Draw! The rope didn't move", won:t=>`You won, champion of the ${t}!`, lost:t=>`You lost… the ${t} took this round`,
+  noSad:"Don't be sad, revenge in the next match 😤",
+  drawTaunt:"A fair draw… but someone must be smarter, play again!",
+  myStats:(c,n)=>`Your correct answers: ${c} of ${n}`, avgSpeed:a=>` · avg speed ${a}s`,
+  noAnswer:"⏰ No answer", answeredRight:a=>`✅ You got it right: ${a}`, answeredWrong:(a,c)=>`❌ You said: ${a} · Correct: ${c}`,
+  shareWin:(a,b,t,e)=>`🏆 I won ${a} to ${b} in Doctors vs Engineers! I'm with the ${t} ${e} who can beat me?`,
+  shareLose:(a,b)=>`🩺⚙️ I played Doctors vs Engineers and lost ${a} to ${b}… I want revenge! Who's in?` }
+};
+const t = k => L[lang][k];
+const ERR_EN = {"اختر فريقك أول":"Pick your team first","رابط التحدي انتهى أو مو موجود":"That challenge link expired or doesn't exist",
+"التحدي بدأ خلاص":"That challenge already started","هذا تحديك أنت، ارسله لصديقك":"That's your own challenge, send it to your friend",
+"صديقك من نفس فريقك! لازم تلعب ضده بالفريق الثاني":"Your friend is on your team! You must play against them on the other team",
+"صاحب التحدي طلع، اطلب منه رابط جديد":"The challenger left, ask them for a new link","ما لقينا المباراة":"Match not found",
+"مو لاعب بهالمباراة":"You're not a player in this match","تفاعل غير معروف":"Unknown reaction","المباراة خلصت":"The match is over",
+"انتهى وقت السؤال":"Question time is over","اختيار غير صحيح":"Invalid choice","مو موجود":"Not found","صار خطأ بالسيرفر":"Server error"};
+function trErr(msg){ return lang==="en" && ERR_EN[msg] ? ERR_EN[msg] : msg; }
+function applyLang(){
+  const en = lang === "en";
+  document.documentElement.lang = en ? "en" : "ar";
+  document.documentElement.dir = en ? "ltr" : "rtl";
+  document.title = t("title");
+  $("langBtn").textContent = en ? "عربي" : "EN";
+  $("onlineLbl").textContent = t("online");
+  $("soundBtn").setAttribute("aria-label", t("sound"));
+  $("srTitle").textContent = en ? "Doctors vs Engineers" : "الدكاترة ضد المهندسين";
+  $("docHead").textContent = t("doctors"); $("engHead").textContent = t("engineers");
+  $("dimQ").textContent = t("dimQ"); $("dimSec").textContent = t("dimSec");
+  document.querySelectorAll(".ptsLbl").forEach(e=>e.textContent = t("pts"));
+  $("stampTxt").textContent = t("stamp"); $("finStamp").textContent = t("stamp");
+  $("ropeImg").setAttribute("aria-label", t("ropeAria"));
+  document.querySelectorAll(".selTag").forEach(e=>e.textContent = t("yourTeam"));
+  $("pickDocLbl").textContent = t("pickDoc"); $("pickDocSub").textContent = t("pickDocSub");
+  $("pickEngLbl").textContent = t("pickEng"); $("pickEngSub").textContent = t("pickEngSub");
+  $("tagline").textContent = t("tagline");
+  $("nameLbl").textContent = t("nameLbl"); $("nameInput").placeholder = t("namePh");
+  $("catsLabel").textContent = t("catsLabel");
+  $("playBtn").textContent = t("play"); $("challengeBtn").textContent = t("challenge"); $("shareBtn").textContent = t("share");
+  $("boardTitle").textContent = t("board");
+  $("computerBtn").textContent = t("computer"); $("copyChallengeBtn").textContent = t("copyChallenge");
+  $("cancelWaitBtn").textContent = t("cancel");
+  if(waitMode) $("waitTitle").textContent = waitMode==="challenge" ? t("waitChallenge") : t("waitQueue");
+  $("timerLbl").textContent = t("sec");
+  $("againBtn").textContent = t("again"); $("shareResultBtn").textContent = t("shareResult"); $("homeBtn").textContent = t("home");
+  $("reviewTitle").textContent = t("review");
+  if(lastChallenge && !$("challengeBanner").classList.contains("hidden"))
+    $("challengeBanner").textContent = t("chalBanner")(TEAM[lastChallenge.hostTeam].emoji, lastChallenge.hostName, TEAM[lastChallenge.hostTeam].name);
+  if(allCats) renderCats(allCats);
+  lastStateJson = "";
+  refreshHome();
+  if(matchId){ lastQIndex = -2; pollMatch(); }
+}
 
 const TEAM = {
-  doctors:{ name:"الدكاترة", emoji:"🩺", cls:"doc", pick:"أنا دكتور" },
-  engineers:{ name:"المهندسين", emoji:"⚙️", cls:"eng", pick:"أنا مهندس" }
+  doctors:{ nameAr:"الدكاترة", nameEn:"Doctors", emoji:"🩺", cls:"doc" },
+  engineers:{ nameAr:"المهندسين", nameEn:"Engineers", emoji:"⚙️", cls:"eng" }
 };
+Object.values(TEAM).forEach(tm=>Object.defineProperty(tm,"name",{ get(){ return lang==="en" ? tm.nameEn : tm.nameAr; } }));
 const TAUNTS = {
   doctors:["الدكاترة يقولون: ذا السؤال يحتاج عملية 🩺","واضح إن الحاسبة خلص شحنها عند المهندسين 😏","لا تجهدوا خلايا المخ، ترى السؤال يبي له ذكاء مو خرسانة 🧠","من كثر ما صممتوا مباني صرتوا صلبين مثلها 🏗️","شكلكم علقتم عند «جاري التحميل» مثل برامجكم 💻","المهندس أقصى طموحه يحسب مساحة غرفة، ركزوا معنا شوي 📐"],
   engineers:["المهندسين يقولون: احسبها صح يا دكتور ⚙️","احفظوا زين، تراه سؤال مو كتاب طب كامل 📚","يا دكتور، الجواب مو تشخيص مريض، عطنا الخلاصة 😏","من كثر ما جلستم بالمكتبة نسيتوا التفكير بسرعة ⏱️","هذا مو امتحان شفوي، ركزوا وخلصونا 🎓","خلوكم على التشريح، الأسئلة هذي أكبر من تخصصكم 🔬"]
+};
+const TAUNTS_EN = {
+  doctors:["Doctors say: this question needs surgery 🩺","Looks like the engineers' calculator ran out of charge 😏","Don't strain those brain cells, this needs smarts not concrete 🧠","You've designed so many buildings you've gone stiff like them 🏗️","You seem stuck on 'loading…' like your software 💻","An engineer's peak ambition is measuring a room, focus with us 📐"],
+  engineers:["Engineers say: calculate it right, Doctor ⚙️","Memorize well, this is a question not a whole med textbook 📚","Doctor, the answer isn't a diagnosis, give us the summary 😏","So much time in the library, you forgot how to think fast ⏱️","This isn't an oral exam, focus and finish 🎓","Stick to anatomy, these questions are above your specialty 🔬"]
 };
 const WIN_TAUNTS = {
   doctors:"الدكاترة فازوا! التشخيص كان صح من أول مرة 🩺🏆",
   engineers:"المهندسين فازوا! الحسابات ما تكذب ⚙️🏆"
 };
-function randomTaunt(t){ const a=TAUNTS[t]||TAUNTS.doctors; return a[Math.floor(Math.random()*a.length)]; }
+const WIN_TAUNTS_EN = {
+  doctors:"Doctors win! The diagnosis was right the first time 🩺🏆",
+  engineers:"Engineers win! The calculations never lie ⚙️🏆"
+};
+function randomTaunt(tm){ const src = lang==="en" ? TAUNTS_EN : TAUNTS; const a=src[tm]||src.doctors; return a[Math.floor(Math.random()*a.length)]; }
 
 // ---------- الحركة (لحظة وحدة مقصودة، وتحترم تقليل الحركة) ----------
 const reduceMotion = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches:false };
@@ -570,7 +708,7 @@ renderSound();
 async function api(path, opts){
   const r = await fetch(path, opts);
   const d = await r.json().catch(()=>({}));
-  if(!r.ok) throw new Error(d.error || "صار خطأ");
+  if(!r.ok) throw new Error(trErr(d.error || t("err")));
   return d;
 }
 const post = (path, body)=>api(path,{ method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body) });
@@ -604,15 +742,16 @@ function renderCats(all){
     b.type = "button";
     b.className = "cat" + (cats.includes(c) ? " on" : "");
     b.setAttribute("aria-pressed", String(cats.includes(c)));
-    b.textContent = c;
+    b.dataset.cat = c;
+    b.textContent = lang==="en" ? (CAT_EN[c]||c) : c;
     b.onclick = ()=>{
       if(cats.includes(c)){
-        if(cats.length <= 2){ $("homeMsg").textContent = "اختر نوعين على الأقل عشان تتنوع الأسئلة"; return; }
+        if(cats.length <= 2){ $("homeMsg").textContent = t("minCats"); return; }
         cats = cats.filter(x=>x!==c);
       } else cats.push(c);
       store.set("cats", cats); $("homeMsg").textContent = "";
       renderCats(all); sfx.click();
-      const again = [...$("cats").children].find(x=>x.textContent===c); if(again) again.focus();
+      const again = [...$("cats").children].find(x=>x.dataset.cat===c); if(again) again.focus();
     };
     $("cats").appendChild(b);
   });
@@ -622,7 +761,7 @@ function renderCats(all){
 function setRope(p){
   p = Math.max(0, Math.min(100, Number(p)||50));
   $("ropeFill").style.transform = `scaleX(${p/100})`;
-  $("ropeKnot").style.transform = `translateX(${-p}%)`;
+  $("ropeKnot").style.transform = `translateX(${lang==="en" ? -(100-p) : -p}%)`;
   const d = 50 + (p-50)*0.2;
   $("arena").style.gridTemplateColumns = `minmax(0,${d}fr) minmax(0,${100-d}fr)`;
 }
@@ -630,23 +769,23 @@ function setRope(p){
 let lastStateJson = "";
 async function refreshHome(){
   try{
-    const s = await api("/api/state");
+    const s = await api("/api/state?lang=" + lang);
     $("onlineNum").textContent = s.online;
     const j = JSON.stringify([s.teams, s.leaderboard]);
     if(j === lastStateJson) return;
     lastStateJson = j;
     $("docPts").textContent = s.teams.doctors.points;
     $("engPts").textContent = s.teams.engineers.points;
-    $("docWins").textContent = s.teams.doctors.wins + " فوز · " + s.teams.doctors.matches + " مباراة";
-    $("engWins").textContent = s.teams.engineers.wins + " فوز · " + s.teams.engineers.matches + " مباراة";
+    $("docWins").textContent = t("winsMatches")(s.teams.doctors.wins, s.teams.doctors.matches);
+    $("engWins").textContent = t("winsMatches")(s.teams.engineers.wins, s.teams.engineers.matches);
     setRope(s.teams.rope);
     const d = s.teams.doctors.points, e = s.teams.engineers.points;
     $("ropeMsg").textContent =
-      d===e ? (d===0 ? "الحبل بالنص… أول مباراة تحسم!" : "تعادل! الحبل ما تحرك، من يكسر التعادل؟ 😤") :
-      d>e ? "الدكاترة شادين الحبل لجهتهم 🩺💪" : "المهندسين شادين الحبل لجهتهم ⚙️💪";
-    if(!$("cats").children.length) renderCats(s.categories);
+      d===e ? (d===0 ? t("ropeTie0") : t("ropeTie")) :
+      d>e ? t("ropeDoc") : t("ropeEng");
+    allCats = s.categories; if(!$("cats").children.length) renderCats(s.categories);
     const lb = $("leaderboard");
-    if(!s.leaderboard.length){ lb.innerHTML = '<div class="empty">لسا ما فيه أبطال… كن أول واحد!</div>'; }
+    if(!s.leaderboard.length){ lb.innerHTML = `<div class="empty">${t("empty")}</div>`; }
     else lb.innerHTML = s.leaderboard.slice(0,10).map((p,i)=>
       `<div class="lbRow"><span class="rank">${["👑","🥈","🥉"][i]||(i+1)}</span>
        <span class="nm">${esc(p.name)}</span>
@@ -657,8 +796,9 @@ async function refreshHome(){
 setInterval(()=>{ if(!$("home").classList.contains("hidden")) refreshHome(); }, 4000);
 setInterval(()=>{ post("/api/presence",{playerId}).then(d=>{ $("onlineNum").textContent = d.online; }).catch(()=>{}); }, 10000);
 post("/api/presence",{playerId}).catch(()=>{});
+$("langBtn").onclick = ()=>{ lang = lang==="en" ? "ar" : "en"; store.set("lang", lang); applyLang(); sfx.click(); };
 renderTeamPick();
-refreshHome();
+applyLang();
 
 // تحدي وارد من رابط
 async function checkChallenge(){
@@ -666,25 +806,26 @@ async function checkChallenge(){
   try{
     const ch = await api(`/api/challenge?code=${encodeURIComponent(challengeCode)}&playerId=${playerId}`);
     if(ch.mine) return;
+    lastChallenge = ch;
     const b = $("challengeBanner");
     b.classList.remove("hidden");
-    b.textContent = `${TEAM[ch.hostTeam].emoji} ${ch.hostName||"صديقك"} من ${TEAM[ch.hostTeam].name} يتحداك! اختر الفريق الثاني والعب ضده ⚔️`;
+    b.textContent = t("chalBanner")(TEAM[ch.hostTeam].emoji, ch.hostName, TEAM[ch.hostTeam].name);
     if(!team){ team = ch.hostTeam==="doctors" ? "engineers" : "doctors"; renderTeamPick(); }
   }catch(e){
     const b = $("challengeBanner");
     b.classList.remove("hidden");
-    b.textContent = "رابط التحدي انتهى أو مو موجود، العب مباراة عادية 👇";
+    b.textContent = t("chalGone");
     challengeCode = null;
   }
 }
 checkChallenge();
 
 function myInfo(){
-  return { playerId, team, name: $("nameInput").value.trim(), cats };
+  return { playerId, team, name: $("nameInput").value.trim(), cats, lang };
 }
 function requireTeam(){
   if(team) return true;
-  $("homeMsg").textContent = "اختر فريقك أول: دكتور ولا مهندس؟ 👆";
+  $("homeMsg").textContent = t("pickTeamFirst");
   return false;
 }
 
@@ -718,13 +859,13 @@ $("challengeBtn").onclick = async ()=>{
 
 function shareText(text){
   const url = location.origin + location.pathname;
-  if(navigator.share){ navigator.share({ title:"الدكاترة ضد المهندسين", text, url }).catch(()=>{}); }
+  if(navigator.share){ navigator.share({ title:t("shareTitle"), text, url }).catch(()=>{}); }
   else{
     navigator.clipboard && navigator.clipboard.writeText(text + "\n" + url);
-    $("homeMsg").textContent = "انسخنا لك النص والرابط، الصقه وشاركه 📣";
+    $("homeMsg").textContent = t("copiedShare");
   }
 }
-$("shareBtn").onclick = ()=>shareText("🩺⚙️ الدكاترة ضد المهندسين! ألغاز وذكاء ورياضيات، من أذكى؟ العب معي:");
+$("shareBtn").onclick = ()=>shareText(t("shareGame"));
 
 function startWaiting(mode){
   waitMode = mode;
@@ -732,9 +873,7 @@ function startWaiting(mode){
   $("waitEmoji").textContent = TEAM[team].emoji;
   $("computerBtn").classList.add("hidden");
   $("copyChallengeBtn").classList.toggle("hidden", mode!=="challenge");
-  $("waitTitle").textContent = mode==="challenge"
-    ? "أرسل الرابط لصديقك وانتظره يدخل…"
-    : "ندور لك خصم من الفريق الثاني…";
+  $("waitTitle").textContent = mode==="challenge" ? t("waitChallenge") : t("waitQueue");
   $("waitTaunt").textContent = randomTaunt(team);
   clearInterval(tauntTimer);
   tauntTimer = setInterval(()=>{ $("waitTaunt").textContent = randomTaunt(team); }, 6000);
@@ -747,12 +886,12 @@ async function pollWaiting(){
     if(waitMode === "challenge"){
       const ch = await api(`/api/challenge?code=${myChallengeCode}&playerId=${playerId}`);
       if(ch.matchId){ stopWaiting(); startMatch(ch.matchId); }
-      $("waitSub").textContent = "الرابط جاهز، أول ما يدخل صديقك تبدأ المباراة";
+      $("waitSub").textContent = t("chalReady");
     } else {
       const d = await api(`/api/queue?playerId=${playerId}`);
       if(d.matchId){ stopWaiting(); startMatch(d.matchId); return; }
       if(!d.inQueue){ await post("/api/join", myInfo()).catch(()=>{}); return; }
-      $("waitSub").textContent = `انتظرت ${d.waitedSec} ثانية · بالطابور ${d.waiting}`;
+      $("waitSub").textContent = t("waited")(d.waitedSec, d.waiting);
       if(d.canComputer) $("computerBtn").classList.remove("hidden");
     }
   }catch(e){ $("waitMsg").textContent = e.message; }
@@ -775,13 +914,13 @@ $("computerBtn").onclick = async ()=>{
 };
 $("copyChallengeBtn").onclick = ()=>{
   const url = location.origin + location.pathname + "?challenge=" + myChallengeCode;
-  const text = `${TEAM[team].emoji} أنا من ${TEAM[team].name} وأتحداك! ادخل والعب ضدي:\n${url}`;
-  if(navigator.share) navigator.share({ title:"تحدي الدكاترة ضد المهندسين", text }).catch(()=>{});
-  else if(navigator.clipboard){ navigator.clipboard.writeText(text); $("waitMsg").textContent = "انسخنا رابط التحدي، أرسله لصديقك 🔗"; }
+  const text = t("chalText")(TEAM[team].emoji, TEAM[team].name) + "\n" + url;
+  if(navigator.share) navigator.share({ title:t("shareTitle"), text }).catch(()=>{});
+  else if(navigator.clipboard){ navigator.clipboard.writeText(text); $("waitMsg").textContent = t("chalCopied"); }
 };
 
 // ---------- المباراة ----------
-const LETTERS = ["أ","ب","ج","د"];
+const letters = ()=> lang==="en" ? ["A","B","C","D"] : ["أ","ب","ج","د"];
 const REACTS = ["👏","😂","🔥","😮","😤","🤝"];
 $("reacts").innerHTML = REACTS.map(e=>`<button class="reactBtn" type="button" data-e="${e}" aria-label="أرسل ${e}">${e}</button>`).join("");
 document.querySelectorAll(".reactBtn").forEach(b=>{
@@ -797,7 +936,7 @@ function startMatch(id){
 async function pollMatch(){
   if(!matchId) return;
   try{
-    const s = await api(`/api/match/${matchId}?playerId=${playerId}`);
+    const s = await api(`/api/match/${matchId}?playerId=${playerId}&lang=${lang}`);
     lastState = s;
     renderMatch(s);
     if(s.finished){ clearInterval(pollTimer); renderResult(s); }
@@ -829,7 +968,7 @@ function renderMatch(s){
   const meCard = $("meCard"), oppCard = $("oppCard");
   meCard.className = "pcard " + TEAM[s.me.team].cls;
   oppCard.className = "pcard " + TEAM[s.opp.team].cls;
-  $("meName").textContent = `${TEAM[s.me.team].emoji} ${s.me.name} (أنت)`;
+  $("meName").textContent = `${TEAM[s.me.team].emoji} ${s.me.name} ${t("you")}`;
   $("oppName").textContent = `${TEAM[s.opp.team].emoji} ${s.opp.name}${s.opp.bot?" 🤖":""}`;
   $("meScore").textContent = s.me.score;
   $("oppScore").textContent = s.opp.score;
@@ -848,7 +987,7 @@ function renderMatch(s){
     lastQIndex = s.qIndex;
     $("matchTaunt").textContent = randomTaunt(s.me.team);
     $("qCat").textContent = s.question.cat;
-    $("qNum").textContent = `سؤال ${s.qIndex+1} من ${s.qCount}`;
+    $("qNum").textContent = t("qNum")(s.qIndex+1, s.qCount);
     $("qText").textContent = s.question.text;
     $("explain").style.visibility = "hidden";
     const opts = $("opts");
@@ -857,7 +996,7 @@ function renderMatch(s){
       const b = document.createElement("button");
       b.className = "opt";
       b.type = "button";
-      b.innerHTML = `<span class="letter">${LETTERS[i]}</span>${esc(o)}`;
+      b.innerHTML = `<span class="letter">${letters()[i]}</span>${esc(o)}`;
       b.onclick = async ()=>{
         document.querySelectorAll(".opt").forEach(x=>x.disabled = true);
         b.classList.add("picked"); sfx.click();
@@ -884,7 +1023,7 @@ function renderMatch(s){
     if(ex.style.visibility === "hidden"){
       ex.style.visibility = "visible";
       const mineRight = s.myChoice === s.question.correct;
-      ex.textContent = (s.myChoice===null ? "⏰ راح عليك الوقت! " : mineRight ? "✅ صح! " : "❌ خطأ! ") + s.question.explain;
+      ex.textContent = (s.myChoice===null ? t("timeUp") : mineRight ? t("right") : t("wrong")) + s.question.explain;
       if(s.myChoice !== null) mineRight ? sfx.right() : sfx.wrong();
     }
   }
@@ -894,27 +1033,27 @@ function renderResult(s){
   show("result");
   const r = s.result;
   $("resultEmoji").textContent = r.draw ? "🤝" : r.iWon ? "🏆" : "😅";
-  $("resultTitle").textContent = r.draw ? "تعادل! الحبل ما تحرك" :
-    r.iWon ? `فزت يا بطل ${TEAM[s.me.team].name}! ${TEAM[s.me.team].emoji}` :
-    `خسرت… ${TEAM[s.opp.team].name} كسبوا الجولة`;
-  $("resultReason").textContent = s.cancelled ? r.reason : (r.iWon||r.draw ? r.reason : "لا تزعل، الانتقام بالمباراة الجاية 😤");
+  $("resultTitle").textContent = r.draw ? t("draw") :
+    r.iWon ? `${t("won")(TEAM[s.me.team].name)} ${TEAM[s.me.team].emoji}` :
+    t("lost")(TEAM[s.opp.team].name);
+  $("resultReason").textContent = s.cancelled ? r.reason : (r.iWon||r.draw ? r.reason : t("noSad"));
   $("finMeCard").className = "pcard " + TEAM[s.me.team].cls;
   $("finOppCard").className = "pcard " + TEAM[s.opp.team].cls;
   $("finMeName").textContent = `${TEAM[s.me.team].emoji} ${s.me.name}`;
   $("finOppName").textContent = `${TEAM[s.opp.team].emoji} ${s.opp.name}`;
   $("finMeScore").textContent = r.myScore;
   $("finOppScore").textContent = r.oppScore;
-  $("resultTaunt").textContent = r.draw ? "تعادل عادل… بس أكيد فيه واحد أذكى، العبوا مرة ثانية!" :
-    WIN_TAUNTS[r.iWon ? s.me.team : s.opp.team];
+  $("resultTaunt").textContent = r.draw ? t("drawTaunt") :
+    (lang==="en" ? WIN_TAUNTS_EN : WIN_TAUNTS)[r.iWon ? s.me.team : s.opp.team];
   const st = r.myStats;
-  $("myStats").textContent = `إجاباتك الصح: ${st.correct} من ${s.qCount}` +
-    (st.avgSec ? ` · متوسط سرعتك ${st.avgSec} ثانية` : "");
+  $("myStats").textContent = t("myStats")(st.correct, s.qCount) +
+    (st.avgSec ? t("avgSpeed")(st.avgSec) : "");
   $("review").innerHTML = r.review.map((q,i)=>{
     const ok = q.myChoice === q.correct;
     return `<div class="reviewItem">
       <div class="q">${i+1}. ${esc(q.text)} <span style="font-size:13px">(${esc(q.cat)})</span></div>
-      <div class="a">${q.myChoice===null ? "⏰ ما جاوبت" : ok ? "✅ جاوبت صح: " + esc(q.options[q.correct]) :
-        "❌ جاوبت: " + esc(q.options[q.myChoice]) + " · الصح: " + esc(q.options[q.correct])}</div>
+      <div class="a">${q.myChoice===null ? t("noAnswer") : ok ? t("answeredRight")(esc(q.options[q.correct])) :
+        t("answeredWrong")(esc(q.options[q.myChoice]), esc(q.options[q.correct]))}</div>
       <div class="ex">${esc(q.explain)}</div></div>`;
   }).join("");
   if(r.iWon) sfx.win(); else if(!r.draw) sfx.lose();
@@ -926,8 +1065,8 @@ $("shareResultBtn").onclick = ()=>{
   const s = lastState; if(!s) return;
   const r = s.result;
   shareText(r.iWon
-    ? `🏆 فزت ${r.myScore} ضد ${r.oppScore} في الدكاترة ضد المهندسين! أنا مع ${TEAM[s.me.team].name} ${TEAM[s.me.team].emoji} من يقدر علي؟`
-    : `🩺⚙️ لعبت الدكاترة ضد المهندسين وخسرت ${r.myScore} ضد ${r.oppScore}… أبي انتقام! من يلعب معي؟`);
+    ? t("shareWin")(r.myScore, r.oppScore, TEAM[s.me.team].name, TEAM[s.me.team].emoji)
+    : t("shareLose")(r.myScore, r.oppScore));
 };
 </script>
 </body>
