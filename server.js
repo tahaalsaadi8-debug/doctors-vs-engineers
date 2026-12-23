@@ -4,7 +4,7 @@ const http = require("http");
 const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
-const { CATEGORIES, QUESTIONS } = require("./data");
+const { CATEGORIES, QUESTIONS, CATEGORIES_EN, QUESTIONS_EN } = require("./data");
 
 const PORT = process.env.PORT || 3000;
 const Q_COUNT = 7;
@@ -16,9 +16,10 @@ const WAIT_COMPUTER_MS = Number(process.env.DVE_WAIT_MS) || 20000;
 const WIN_BONUS = 50;
 
 const TEAMS = {
-  doctors:   { id: "doctors",   name: "الدكاترة",   emoji: "🩺", color: "#0e7fb8" },
-  engineers: { id: "engineers", name: "المهندسين", emoji: "⚙️", color: "#e07a1f" }
+  doctors:   { id: "doctors",   name: "الدكاترة",   nameEn: "Doctors",   emoji: "🩺", color: "#0e7fb8" },
+  engineers: { id: "engineers", name: "المهندسين", nameEn: "Engineers", emoji: "⚙️", color: "#e07a1f" }
 };
+const langOf = l => l === "en" ? "en" : "ar";
 const otherTeam = t => t === "doctors" ? "engineers" : "doctors";
 const validTeam = t => t === "doctors" || t === "engineers";
 
@@ -46,11 +47,11 @@ const cleanName = n => String(n||"").replace(/[<>&"']/g,"").trim().slice(0,20);
 
 function pickQuestions(catsA, catsB){
   const cats = [...new Set([...(catsA||[]),...(catsB||[])])].filter(c=>CATEGORIES.includes(c));
-  let pool = QUESTIONS.filter(q=>cats.length?cats.includes(q[0]):true);
-  if(pool.length < Q_COUNT) pool = QUESTIONS;
+  let pool = QUESTIONS.map((q,i)=>i).filter(i=>cats.length?cats.includes(QUESTIONS[i][0]):true);
+  if(pool.length < Q_COUNT) pool = QUESTIONS.map((q,i)=>i);
   // توزيع متوازن قدر الإمكان بين الأنواع المختارة
   const byCat = {};
-  shuffle(pool).forEach(q=>{ (byCat[q[0]] = byCat[q[0]]||[]).push(q); });
+  shuffle(pool).forEach(i=>{ const c=QUESTIONS[i][0]; (byCat[c] = byCat[c]||[]).push(i); });
   const picked = [];
   let round = 0;
   while(picked.length < Q_COUNT){
@@ -61,15 +62,22 @@ function pickQuestions(catsA, catsB){
     if(!added) break;
     round++;
   }
-  return shuffle(picked).map(q=>{
-    const options = shuffle([q[2],q[3],q[4],q[5]]);
-    return { cat:q[0], text:q[1], options, correct:options.indexOf(q[2]), explain:q[6]||"" };
+  return shuffle(picked).map(i=>{
+    const q = QUESTIONS[i], qe = QUESTIONS_EN[i];
+    const order = shuffle([2,3,4,5]); // نفس ترتيب الخيارات باللغتين
+    return { cat:q[0], catEn:qe[0], text:q[1], textEn:qe[1],
+      options:order.map(k=>q[k]), optionsEn:order.map(k=>qe[k]),
+      correct:order.indexOf(2), explain:q[6]||"", explainEn:qe[6]||"" };
   });
 }
 
 const BOT_NAMES = {
   doctors: ["د. روبوت","السماعة الذكية","دكتور بلا إجازة"],
   engineers: ["م. روبوت","الترس الذكي","مهندس بلا نوم"]
+};
+const BOT_NAMES_EN = {
+  doctors: ["Dr. Robot","Smart Stethoscope","Doctor No-Days-Off"],
+  engineers: ["Eng. Robot","Smart Gear","Engineer No-Sleep"]
 };
 
 function createMatch(a, b, vsComputer){
@@ -78,8 +86,8 @@ function createMatch(a, b, vsComputer){
     startAt: Date.now() + COUNTDOWN,
     questions: pickQuestions(a.cats, b.cats),
     players: [
-      { id:a.playerId, name:a.name||"لاعب", team:a.team, answers:{}, lastSeen:Date.now(), bot:false },
-      { id:b.playerId, name:b.name||"لاعب", team:b.team, answers:{}, lastSeen:Date.now(), bot:!!vsComputer }
+      { id:a.playerId, name:a.name||(langOf(a.lang)==="en"?"Player":"لاعب"), team:a.team, lang:langOf(a.lang), answers:{}, lastSeen:Date.now(), bot:false },
+      { id:b.playerId, name:b.name||(langOf(b.lang)==="en"?"Player":"لاعب"), team:b.team, lang:langOf(b.lang), answers:{}, lastSeen:Date.now(), bot:!!vsComputer }
     ],
     finished:false, cancelled:false, result:null, counted:false, reactions:[], reactSeq:0
   };
@@ -112,14 +120,14 @@ function scoreOf(m, pi, upToQ){
   return s;
 }
 
-function finishMatch(m, reason, winnerIdx){
+function finishMatch(m, reason, winnerIdx, reasonEn){
   if(m.finished) return;
   m.finished = true; m.finishedAt = Date.now();
   const scores = [scoreOf(m,0,Q_COUNT), scoreOf(m,1,Q_COUNT)];
   let winner = winnerIdx;
   if(winner === undefined) winner = scores[0]===scores[1] ? -1 : (scores[0]>scores[1]?0:1);
   if(winner >= 0) scores[winner] += WIN_BONUS;
-  m.result = { scores, winner, reason: reason || "انتهت المباراة" };
+  m.result = { scores, winner, reason: reason || "انتهت المباراة", reasonEn: reasonEn || "The match is over" };
   if(m.counted) return;
   m.counted = true;
   m.players.forEach((pl,i)=>{
@@ -145,7 +153,7 @@ function finishMatch(m, reason, winnerIdx){
   });
 }
 
-function matchState(m, playerId){
+function matchState(m, playerId, reqLang){
   const me = m.players.findIndex(p=>p.id===playerId);
   if(me < 0) return null;
   const now = Date.now();
@@ -160,8 +168,8 @@ function matchState(m, playerId){
     if(now - opp.lastSeen > 15000){
       if(qIndex === 0 && !inReveal){
         m.cancelled = true; m.finished = true; m.finishedAt = Date.now();
-        m.result = { scores:[0,0], winner:-1, reason:"طلع خصمك من أول سؤال، انلغت المباراة بلا نقاط" };
-      } else finishMatch(m, "انسحب خصمك، فزت بالمباراة 🎉", me);
+        m.result = { scores:[0,0], winner:-1, reason:"طلع خصمك من أول سؤال، انلغت المباراة بلا نقاط", reasonEn:"Your opponent left at the first question, match cancelled with no points" };
+      } else finishMatch(m, "انسحب خصمك، فزت بالمباراة 🎉", me, "Your opponent quit, you win the match 🎉");
     }
   }
   if(!m.finished && done) finishMatch(m);
@@ -178,20 +186,24 @@ function matchState(m, playerId){
     })
   });
   const cur = qIndex >= 0 ? m.questions[qIndex] : null;
+  const en = langOf(reqLang || m.players[me].lang) === "en";
+  const qView = q => en
+    ? { cat:q.catEn, text:q.textEn, options:q.optionsEn, explain:q.explainEn }
+    : { cat:q.cat, text:q.text, options:q.options, explain:q.explain };
   return {
     id:m.id, vsComputer:m.vsComputer, cancelled:m.cancelled, finished:m.finished,
     startInMs: Math.max(0, m.startAt - now),
     qIndex, qCount: Q_COUNT, inReveal,
     qEndsInMs: qIndex>=0 ? Math.max(0, m.startAt + qIndex*CYCLE + Q_TIME - now) : 0,
     qTimeMs: Q_TIME,
-    question: cur ? { cat:cur.cat, text:cur.text, options:cur.options,
+    question: cur ? { ...qView(cur),
       correct:(inReveal||m.finished)?cur.correct:null,
-      explain:(inReveal||m.finished)?cur.explain:null } : null,
+      explain:(inReveal||m.finished)?qView(cur).explain:null } : null,
     myChoice: qIndex>=0 && m.players[me].answers[qIndex] ? m.players[me].answers[qIndex].choice : null,
     me: view(me), opp: view(1-me),
-    teams: teamsView(),
+    teams: teamsView(en ? "en" : "ar"),
     reactions: m.reactions.slice(-8).map(r=>({ seq:r.seq, emoji:r.emoji, mine:r.from===playerId })),
-    result: m.finished ? { ...m.result,
+    result: m.finished ? { ...m.result, reason: en ? (m.result.reasonEn||m.result.reason) : m.result.reason,
       myScore:m.result.scores[me], oppScore:m.result.scores[1-me],
       iWon:m.result.winner===me, draw:m.result.winner===-1,
       myStats: (()=>{ let c=0,a=0,ms=0;
@@ -199,18 +211,19 @@ function matchState(m, playerId){
           const dt=ans.at-(m.startAt+qi*CYCLE); if(dt<0||dt>Q_TIME)continue;
           a++; ms+=dt; if(ans.choice===m.questions[qi].correct)c++; }
         return { correct:c, answered:a, avgSec:a?Math.round(ms/a/100)/10:null }; })(),
-      review: m.questions.map((q,i)=>({ cat:q.cat, text:q.text, options:q.options, correct:q.correct,
-        explain:q.explain, myChoice:m.players[me].answers[i]?m.players[me].answers[i].choice:null }))
+      review: m.questions.map((q,i)=>({ ...qView(q), correct:q.correct,
+        myChoice:m.players[me].answers[i]?m.players[me].answers[i].choice:null }))
     } : null
   };
 }
 
-function teamsView(){
+function teamsView(lang){
   const d = teamStats.doctors, e = teamStats.engineers;
   const total = d.points + e.points;
+  const nm = t => langOf(lang)==="en" ? TEAMS[t].nameEn : TEAMS[t].name;
   return {
-    doctors:   { ...TEAMS.doctors,   ...d, correctPct: d.answered?Math.round(d.correct/d.answered*100):null },
-    engineers: { ...TEAMS.engineers, ...e, correctPct: e.answered?Math.round(e.correct/e.answered*100):null },
+    doctors:   { ...TEAMS.doctors,   name:nm("doctors"),   ...d, correctPct: d.answered?Math.round(d.correct/d.answered*100):null },
+    engineers: { ...TEAMS.engineers, name:nm("engineers"), ...e, correctPct: e.answered?Math.round(e.correct/e.answered*100):null },
     // نسبة شد الحبل لصالح الدكاترة 0..100
     rope: total ? Math.round(d.points/total*100) : 50
   };
@@ -357,7 +370,8 @@ const server = http.createServer(async (req,res)=>{
     if(p==="/api/state"){
       return send(res,200,{
         categories: CATEGORIES,
-        teams: teamsView(),
+        categoriesEn: CATEGORIES_EN,
+        teams: teamsView(url.searchParams.get("lang")),
         leaderboard: leaderboard(),
         waiting: queue.length,
         online: onlineNow(),
@@ -371,8 +385,8 @@ const server = http.createServer(async (req,res)=>{
       touchPresence(b.playerId);
       waitingMatches.delete(b.playerId); // مباراة قديمة لا ترجع
       const entry = queue.find(q=>q.playerId===b.playerId);
-      if(entry){ entry.lastSeen = Date.now(); entry.team = b.team; entry.name = cleanName(b.name); entry.cats = b.cats||[]; }
-      else queue.push({ playerId:b.playerId, name:cleanName(b.name), team:b.team, cats:b.cats||[], joinedAt:Date.now(), lastSeen:Date.now() });
+      if(entry){ entry.lastSeen = Date.now(); entry.team = b.team; entry.name = cleanName(b.name); entry.cats = b.cats||[]; entry.lang = langOf(b.lang); }
+      else queue.push({ playerId:b.playerId, name:cleanName(b.name), team:b.team, cats:b.cats||[], lang:langOf(b.lang), joinedAt:Date.now(), lastSeen:Date.now() });
       tryPair();
       return send(res,200,{ ok:true, matchId: waitingMatches.get(b.playerId)||null, waiting: queue.length });
     }
@@ -404,10 +418,11 @@ const server = http.createServer(async (req,res)=>{
       const i = queue.findIndex(q=>q.playerId===b.playerId);
       if(i>=0) queue.splice(i,1);
       const botTeam = otherTeam(b.team);
-      const botName = BOT_NAMES[botTeam][Math.floor(Math.random()*BOT_NAMES[botTeam].length)];
+      const names = langOf(b.lang)==="en" ? BOT_NAMES_EN[botTeam] : BOT_NAMES[botTeam];
+      const botName = names[Math.floor(Math.random()*names.length)];
       const m = createMatch(
-        { playerId:b.playerId, name:cleanName(b.name), team:b.team, cats:b.cats||[] },
-        { playerId:"bot-"+crypto.randomUUID(), name:botName, team:botTeam, cats:[] }, true);
+        { playerId:b.playerId, name:cleanName(b.name), team:b.team, cats:b.cats||[], lang:langOf(b.lang) },
+        { playerId:"bot-"+crypto.randomUUID(), name:botName, team:botTeam, cats:[], lang:langOf(b.lang) }, true);
       waitingMatches.set(b.playerId, m.id);
       return send(res,200,{ ok:true, matchId:m.id });
     }
@@ -417,7 +432,7 @@ const server = http.createServer(async (req,res)=>{
       siteStats.uniquePlayers.add(b.playerId);
       let code; do{ code = crypto.randomBytes(3).toString("hex").toUpperCase(); }while(challenges.has(code));
       challenges.set(code,{ code,
-        host:{ playerId:b.playerId, name:cleanName(b.name), team:b.team, cats:b.cats||[] },
+        host:{ playerId:b.playerId, name:cleanName(b.name), team:b.team, cats:b.cats||[], lang:langOf(b.lang) },
         createdAt:Date.now(), lastSeen:Date.now(), matchId:null });
       return send(res,200,{ ok:true, code, path:"/?challenge="+code });
     }
@@ -439,7 +454,7 @@ const server = http.createServer(async (req,res)=>{
       if(b.playerId === ch.host.playerId) return send(res,400,{error:"هذا تحديك أنت، ارسله لصديقك"});
       if(b.team === ch.host.team) return send(res,400,{error:"صديقك من نفس فريقك! لازم تلعب ضده بالفريق الثاني"});
       if(Date.now()-ch.lastSeen > 5*60000) return send(res,410,{error:"صاحب التحدي طلع، اطلب منه رابط جديد"});
-      const m = createMatch(ch.host, { playerId:b.playerId, name:cleanName(b.name), team:b.team, cats:b.cats||[] }, false);
+      const m = createMatch(ch.host, { playerId:b.playerId, name:cleanName(b.name), team:b.team, cats:b.cats||[], lang:langOf(b.lang) }, false);
       ch.matchId = m.id;
       waitingMatches.set(ch.host.playerId, m.id); waitingMatches.set(b.playerId, m.id);
       return send(res,200,{ ok:true, matchId:m.id });
@@ -480,7 +495,7 @@ const server = http.createServer(async (req,res)=>{
     if(p.startsWith("/api/match/")){
       const m = matches.get(p.slice("/api/match/".length));
       if(!m) return send(res,404,{error:"ما لقينا المباراة"});
-      const st = matchState(m, url.searchParams.get("playerId")||"");
+      const st = matchState(m, url.searchParams.get("playerId")||"", url.searchParams.get("lang"));
       if(!st) return send(res,403,{error:"مو لاعب بهالمباراة"});
       return send(res,200,st);
     }

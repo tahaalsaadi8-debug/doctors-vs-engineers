@@ -92,4 +92,97 @@ const QUESTIONS = [
 ["رياضيات","كم ثلاثة أرباع العدد 60؟","45","40","30","50","ربع 60 هو 15، وثلاثة أرباعه 45."]
 ];
 
-module.exports = { CATEGORIES, QUESTIONS };
+
+// English version, same order as QUESTIONS: [category, question, correct, wrong1, wrong2, wrong3, explanation]
+const CATEGORIES_EN = ["Riddles", "General Knowledge", "Logic & IQ", "Math"];
+const QUESTIONS_EN = [
+// ---------- Riddles (20) ----------
+["Riddles","What gets bigger the more you take away from it?","A hole","A mountain","Age","A shadow","The more dirt you take out of a hole, the bigger it gets."],
+["Riddles","What walks without legs and enters through your ears?","Sound","Air","Light","A dream","Sound reaches you and enters your ears without walking on legs."],
+["Riddles","What kind of room has no doors or windows?","A mushroom","A castle","A cave","A tent","A mush-ROOM! No doors needed."],
+["Riddles","What passes through glass without breaking it?","Light","Water","Air","Sound","Light goes through glass like nothing is there."],
+["Riddles","What has teeth but never bites?","A comb","A whale","A wolf","A snake","A comb's teeth are neat and tidy, and they never bite anyone."],
+["Riddles","What has one eye but cannot see?","A needle","A camera","A telescope","A door","The eye of a needle takes the thread, but it can't see."],
+["Riddles","What is always in front of you but you can never see it?","The future","Your nose","Your shadow","The sun","The future is ahead of you, but you can't look at it."],
+["Riddles","What has a neck but no head?","A bottle","A giraffe","A table","A lamp","A bottle has a neck, but its head went missing long ago."],
+["Riddles","What goes up and never comes down?","Your age","An elevator","A plane","A ladder","Your age only goes up; there's no rewind button."],
+["Riddles","What has leaves but is not a plant?","A book","A tree","A rose","Grass","A book's leaves are full of words, not green."],
+["Riddles","Son of water: leave it in water and it dies. What is it?","Ice","A fish","Sand","Steam","Ice melts in water and returns to what it was."],
+["Riddles","What has hands but never claps?","A clock","A chair","A door","A window","A clock's hands go round and round and applaud no one."],
+["Riddles","What pinches you but you cannot see it?","Hunger","An ant","Darkness","Thorns","You feel hunger's pinch in your stomach, but you can't see it."],
+["Riddles","What has cities with no houses and seas with no water?","A map","A library","A dream","A painting","A map has everything… on paper only."],
+["Riddles","What screams when you touch it?","A bell","A door","A phone","A baby","A bell screams the moment you touch it."],
+["Riddles","Your mother's and father's child, but not your brother. Who is it?","Your sister","Your uncle","Your cousin","Your nephew","Because she's your sister, not your brother. Simple!"],
+["Riddles","What goes away and never comes back?","Time","Water","The wind","A train","Time that passes never returns, so use it well."],
+["Riddles","What follows you by day and disappears at night?","Your shadow","A dog","The moon","A friend","Your shadow sticks with you in the sun and vanishes in the dark."],
+["Riddles","What is full of holes but still holds water?","A sponge","A strainer","A net","Cloth","A sponge is all holes, yet it drinks up water."],
+["Riddles","What speaks every language in the world?","An echo","A translator","A radio","A parrot","An echo always answers you in your own language."],
+
+// ---------- General Knowledge (20) ----------
+["General Knowledge","What is the capital of Oman?","Muscat","Salalah","Nizwa","Sohar","Muscat is the capital and largest city of Oman."],
+["General Knowledge","What is the largest planet in the solar system?","Jupiter","Saturn","Earth","Neptune","Jupiter is a giant, over a thousand times Earth's volume."],
+["General Knowledge","What is the chemical formula for water?","H2O","CO2","O2","NaCl","Two hydrogen atoms and one oxygen atom."],
+["General Knowledge","How many continents are there in the world?","7","4","9","10","Seven: Asia, Africa, Europe, North and South America, Oceania, and Antarctica."],
+["General Knowledge","What is the longest river in Africa?","The Nile","The Congo","The Niger","The Zambezi","The Nile is about 6,650 km long."],
+["General Knowledge","Who was the first person to walk on the Moon?","Neil Armstrong","Yuri Gagarin","Buzz Aldrin","Michael Collins","Armstrong stepped down first in 1969, Aldrin followed."],
+["General Knowledge","What is the currency of Japan?","The yen","The yuan","The won","The rupee","The Japanese yen; the yuan is China's."],
+["General Knowledge","What is the largest ocean in the world?","The Pacific Ocean","The Atlantic Ocean","The Indian Ocean","The Arctic Ocean","The Pacific covers about a third of Earth's surface."],
+["General Knowledge","What is the official language of Brazil?","Portuguese","Spanish","English","French","Brazil speaks Portuguese, unlike its Spanish-speaking neighbors."],
+["General Knowledge","Which metal is liquid at room temperature?","Mercury","Iron","Copper","Aluminium","Mercury is liquid, which is why old thermometers used it."],
+["General Knowledge","What is the capital of Australia?","Canberra","Sydney","Melbourne","Perth","Not Sydney! The capital is Canberra."],
+["General Knowledge","What is the fastest land animal?","The cheetah","The lion","The horse","The gazelle","A cheetah hits about 100 km/h in short bursts."],
+["General Knowledge","How many players from each team are on a football pitch?","11","10","9","12","Eleven players, including the goalkeeper."],
+["General Knowledge","In which year did humans first land on the Moon?","1969","1959","1979","1989","20 July 1969, the Apollo 11 mission."],
+["General Knowledge","What is the largest hot desert in the world?","The Sahara","The Empty Quarter","The Gobi Desert","The Kalahari","The Sahara in North Africa, about the size of the USA."],
+["General Knowledge","How many chambers does the human heart have?","4","2","3","5","Two atria and two ventricles: four chambers."],
+["General Knowledge","What is the highest mountain peak in the world?","Everest","K2","Mount Ararat","Kilimanjaro","Everest is about 8,849 metres above sea level."],
+["General Knowledge","Which planet is called the Red Planet?","Mars","Venus","Mercury","Jupiter","Mars is red because of iron oxide on its surface."],
+["General Knowledge","How many bones does an adult human have?","206","106","306","250","206 bones in an adult; children have more."],
+["General Knowledge","Which planet is closest to the Sun?","Mercury","Venus","Earth","Mars","Mercury is closest, and its year is only 88 days."],
+
+// ---------- Logic & IQ (20) ----------
+["Logic & IQ","Complete the sequence: 2, 6, 12, 20, 30, ?","42","36","40","44","The gaps grow: 4, 6, 8, 10, then 12, so next is 42."],
+["Logic & IQ","A mother has 4 daughters, and each daughter has one brother. How many children does she have?","5","8","4","9","The brother is shared by all: 4 daughters + 1 son = 5."],
+["Logic & IQ","If yesterday was Tuesday, what day is the day after tomorrow?","Friday","Thursday","Saturday","Wednesday","Yesterday was Tuesday, so today is Wednesday, and the day after tomorrow is Friday."],
+["Logic & IQ","A father and son's ages add up to 36, and the father is 30 years older. How old is the son?","3","6","5","4","The son is 3 and the father 33: total 36, difference 30."],
+["Logic & IQ","You have 3 apples and you take 2 of them. How many apples do you have?","2","1","3","0","The ones you took are with you: two."],
+["Logic & IQ","How many months of the year have 28 days?","All of them","One month","Two months","None","Every month has at least 28 days."],
+["Logic & IQ","Which is heavier: a kilo of iron or a kilo of cotton?","They are equal","The iron","The cotton","Depends on size","A kilo is a kilo; the cotton just takes up more space."],
+["Logic & IQ","5 machines make 5 parts in 5 minutes. How long do 100 machines need to make 100 parts?","5 minutes","100 minutes","20 minutes","50 minutes","Each machine makes one part in 5 minutes, so the answer is 5."],
+["Logic & IQ","Five years ago I was 20. How old will I be in five years?","30","25","35","40","You're 25 now, and 30 in five years."],
+["Logic & IQ","Maya has 3 brothers, and each brother has one sister. How many sisters does Maya have?","Zero","1","3","2","The only sister is Maya herself, so she has none."],
+["Logic & IQ","Lily pads double every day and cover a pond in 48 days. When do they cover half of it?","Day 47","Day 24","Day 46","Day 40","The day before full coverage it's half, because it doubles."],
+["Logic & IQ","A snail is in a 10-metre well. It climbs 3 metres by day and slips 2 metres at night. How many days to get out?","8 days","10 days","7 days","9 days","It gains a metre a day, and on day 8 it climbs from 7 to 10 and out."],
+["Logic & IQ","Complete the sequence: 1, 1, 2, 3, 5, 8, ?","13","11","12","10","Each number is the sum of the two before it: 5+8=13."],
+["Logic & IQ","Complete the sequence: 81, 27, 9, 3, ?","1","0","2","6","Divide by 3 each time."],
+["Logic & IQ","A man looks at a photo and says: 'Brothers and sisters I have none, but this man's father is my father's son.' Who is in the photo?","His son","His father","Himself","His uncle","The photo's father is the man himself, so the photo shows his son."],
+["Logic & IQ","You have 5 lit candles and blow out 2. How many candles stay lit?","3","5","2","0","Three stay lit; the two blown out stay as they are."],
+["Logic & IQ","Complete the sequence: 1, 4, 9, 16, 25, ?","36","30","35","49","Squares: 1², 2², 3²… next is 6²=36."],
+["Logic & IQ","What is double half of 100?","100","50","200","25","Half of 100 is 50, and double that is back to 100."],
+["Logic & IQ","If today is Thursday, what day will it be in 10 days?","Sunday","Saturday","Monday","Friday","In 7 days it's Thursday again, plus 3 more is Sunday."],
+["Logic & IQ","In a race, you overtake the runner in second place. What place are you in now?","Second","First","Third","Last","You took their place: second. First is still ahead of you."],
+
+// ---------- Math (20) ----------
+["Math","What is 15% of 200?","30","15","25","45","10% of it is 20 and 5% is 10, total 30."],
+["Math","What is 7 × 8 + 6?","62","98","56","64","Multiply first: 56+6=62."],
+["Math","What is the square root of 144?","12","14","16","24","12×12=144."],
+["Math","What is 100 ÷ 4 × 5?","125","5","20","500","Left to right: 100÷4=25, then ×5=125."],
+["Math","What do the angles of a triangle add up to?","180 degrees","90 degrees","270 degrees","360 degrees","The angles of any triangle add up to 180 degrees."],
+["Math","A square has sides of 9. What is its perimeter?","36","81","18","27","Perimeter is 4×9=36."],
+["Math","A rectangle is 7 long and 6 wide. What is its area?","42","26","13","36","Area is length × width = 42."],
+["Math","What is 2 to the power of 5?","32","10","25","16","2×2×2×2×2=32."],
+["Math","What is one third of 99?","33","30","39","11","99÷3=33."],
+["Math","What is 45 + 37?","82","72","92","81","45+37=82."],
+["Math","What is the average of 10, 20 and 30?","20","15","25","30","The total 60 divided by 3 is 20."],
+["Math","Which of these numbers is prime?","17","15","21","27","17 is only divisible by itself and one."],
+["Math","What is 9 × 9 − 9?","72","81","63","90","81−9=72."],
+["Math","How many minutes are in 3 hours?","180","120","300","90","3×60=180 minutes."],
+["Math","If x + 7 = 15, what is x?","8","7","9","22","15−7=8."],
+["Math","What is double 46?","92","86","96","23","46×2=92."],
+["Math","What is half of a quarter of 80?","10","20","40","5","A quarter of 80 is 20, and half of that is 10."],
+["Math","What is 13 × 13?","169","159","179","143","13×13=169."],
+["Math","What do the inside angles of a square add up to?","360 degrees","180 degrees","270 degrees","90 degrees","Four right angles: 4×90=360."],
+["Math","What is three quarters of 60?","45","40","30","50","A quarter of 60 is 15, so three quarters is 45."]
+];
+
+module.exports = { CATEGORIES, QUESTIONS, CATEGORIES_EN, QUESTIONS_EN };
